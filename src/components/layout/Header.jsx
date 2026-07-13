@@ -1,22 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Mail, ChevronDown } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import NavigationLink from '../ui/NavigationLink'
 
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { 
-    name: 'Packages', 
-    href: '#',
-    dropdown: [
-      { name: 'Basic Package', href: '/packages/basic' },
-      { name: 'Classic Package', href: '/packages/classic' },
-      { name: 'Premium Package', href: '/packages/premium' }
-    ]
-  },
+  { name: 'Packages', href: '/packages' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' }
 ]
@@ -24,7 +16,6 @@ const navigation = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState(null)
   const location = useLocation()
   const isHomePage = location.pathname === '/'
 
@@ -38,7 +29,6 @@ export default function Header() {
 
   useEffect(() => {
     setIsOpen(false)
-    setOpenDropdown(null)
   }, [location])
 
   return (
@@ -57,46 +47,13 @@ export default function Header() {
           {/* Desktop Navigation - Center (Auto flex to push items to edges) */}
           <div className="hidden lg:flex items-center space-x-10 flex-1 justify-center">
             {navigation.map((item) => (
-              item.dropdown ? (
-                <div 
-                  key={item.name}
-                  className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.name)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <button className="text-sm font-medium text-primary hover:text-accent transition-colors">
-                    {item.name}
-                  </button>
-                  <AnimatePresence>
-                    {openDropdown === item.name && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50"
-                      >
-                        {item.dropdown.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className="block px-4 py-2 text-sm text-secondary hover:text-accent transition-colors"
-                          >
-                            {subItem.name}
-                          </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ) : (
-                <NavigationLink
-                  key={item.name}
-                  to={item.href}
-                  className="text-sm font-medium text-primary hover:text-accent transition-colors"
-                >
-                  {item.name}
-                </NavigationLink>
-              )
+              <NavigationLink
+                key={item.name}
+                to={item.href}
+                className="text-sm font-medium text-primary hover:text-accent transition-colors"
+              >
+                {item.name}
+              </NavigationLink>
             ))}
           </div>
 
