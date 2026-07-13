@@ -41,6 +41,7 @@ out/
 # Cache
 .cache/
 .parcel-cache/
+.vite/
 
 # OS generated files
 Thumbs.db
