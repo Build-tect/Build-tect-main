@@ -68,7 +68,7 @@ export default function Packages() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4" style={{ color: '#D8AE90' }}>
               Our Packages
             </h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">

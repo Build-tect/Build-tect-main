@@ -99,7 +99,7 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: '#D8AE90' }}>
               Our Projects
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
