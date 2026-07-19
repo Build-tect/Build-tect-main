@@ -42,7 +42,15 @@ export default function Header() {
               <img
                 src={buildtectureLogo}
                 alt="Buildtecture"
-                style={{ height: '48px', width: 'auto', objectFit: 'contain', display: 'block' }}
+                style={{
+                  height: '60px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  display: 'block',
+                  opacity: 1,
+                  filter: 'brightness(1.08) contrast(1.05) drop-shadow(0 1px 4px rgba(0,0,0,0.35))',
+                  imageRendering: 'crisp-edges',
+                }}
               />
             </Link>
           </div>
