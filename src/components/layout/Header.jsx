@@ -38,7 +38,7 @@ export default function Header() {
           {/* Logo - Far Left */}
           <div className="flex-shrink-0">
             <Link to="/" className="block">
-              <div className="text-2xl font-bold text-primary">
+              <div className="text-2xl font-bold" style={{ color: '#F5F0E8' }}>
                 Buildtecture
               </div>
             </Link>
@@ -50,7 +50,8 @@ export default function Header() {
               <NavigationLink
                 key={item.name}
                 to={item.href}
-                className="text-sm font-medium text-primary hover:text-accent transition-colors"
+                className="text-sm font-medium hover:text-accent transition-colors"
+                style={{ color: '#F5F0E8' }}
               >
                 {item.name}
               </NavigationLink>
@@ -71,7 +72,8 @@ export default function Header() {
           <div className="lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-primary hover:text-accent"
+              className="p-2 hover:text-accent"
+              style={{ color: '#F5F0E8' }}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -85,14 +87,16 @@ export default function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-white border-t"
+              className="lg:hidden border-t"
+              style={{ backgroundColor: '#111111' }}
             >
               <div className="py-4 space-y-2">
                 {navigation.map((item) => (
                   <NavigationLink
                     key={item.name}
                     to={item.href}
-                    className="block px-4 py-2 text-primary hover:text-accent"
+                    className="block px-4 py-2 hover:text-accent"
+                    style={{ color: '#F5F0E8' }}
                   >
                     {item.name}
                   </NavigationLink>
