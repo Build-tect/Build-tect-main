@@ -74,7 +74,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: '#D8AE90' }}>
               Building the Future, One Project at a Time
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
