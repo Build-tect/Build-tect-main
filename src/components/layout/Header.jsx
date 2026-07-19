@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import NavigationLink from '../ui/NavigationLink'
+import buildtectureLogo from '../../assets/logo/buildtecture-logo.png'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -38,9 +39,11 @@ export default function Header() {
           {/* Logo - Far Left */}
           <div className="flex-shrink-0">
             <Link to="/" className="block">
-              <div className="text-2xl font-bold" style={{ color: '#F5F0E8' }}>
-                Buildtecture
-              </div>
+              <img
+                src={buildtectureLogo}
+                alt="Buildtecture"
+                style={{ height: '48px', width: 'auto', objectFit: 'contain', display: 'block' }}
+              />
             </Link>
           </div>
 
