@@ -3,7 +3,12 @@ import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { MapPin, Phone, Mail, Clock, Send, Upload, X } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 import { useQuote } from '../contexts/QuoteContext'
+
+const EMAILJS_SERVICE_ID = 'service_g6i9avj'
+const EMAILJS_TEMPLATE_ID = 'template_q5nkg29'
+const EMAILJS_PUBLIC_KEY = 'Bvu_rlmu4N3mgV-qQ'
 
 const projectTypes = [
   'Residential Design',
@@ -27,6 +32,7 @@ export default function Contact() {
   const [uploadedFiles, setUploadedFiles] = useState([])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const { preferences, removePreference, clearPreferences } = useQuote()
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm()
@@ -47,24 +53,50 @@ export default function Contact() {
 
   const onSubmit = async (data) => {
     setIsSubmitting(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    console.log('Form data:', { 
-      ...data, 
-      files: uploadedFiles,
-      materialPreferences: preferences 
-    })
-    
-    setIsSubmitting(false)
-    setSubmitSuccess(true)
-    reset()
-    setUploadedFiles([])
-    clearPreferences()
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => setSubmitSuccess(false), 5000)
+    setSubmitError('')
+
+    const materialPreferences = preferences.length > 0
+      ? preferences.map(pref => `${pref.name} (${pref.category})`).join(', ')
+      : 'None'
+
+    const attachments = uploadedFiles.length > 0
+      ? uploadedFiles.map(file => file.name).join(', ')
+      : 'None'
+
+    const templateParams = {
+      first_name: data.firstName,
+      last_name: data.lastName,
+      name: `${data.firstName} ${data.lastName}`,
+      email: data.email,
+      phone: data.phone || 'Not provided',
+      project_type: data.projectType,
+      budget_range: data.budgetRange || 'Not specified',
+      message: data.message,
+      material_preferences: materialPreferences,
+      attachments,
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams,
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      )
+
+      setSubmitSuccess(true)
+      reset()
+      setUploadedFiles([])
+      clearPreferences()
+
+      // Reset success message after 5 seconds
+      setTimeout(() => setSubmitSuccess(false), 5000)
+    } catch (error) {
+      console.error('EmailJS send failed:', error)
+      setSubmitError('Something went wrong while sending your message. Please try again or email us directly at info@buildtecture.in.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -177,6 +209,18 @@ export default function Contact() {
                   >
                     <p className="text-green-800">
                       Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                    </p>
+                  </motion.div>
+                )}
+
+                {submitError && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg"
+                  >
+                    <p className="text-red-800">
+                      {submitError}
                     </p>
                   </motion.div>
                 )}
