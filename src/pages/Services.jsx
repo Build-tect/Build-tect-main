@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Compass, Hammer, Wrench, Package, ArrowRight } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
 
 const services = [
   {
@@ -10,7 +12,7 @@ const services = [
     slug: 'architectural-design',
     description: 'Innovative designs that blend functionality with aesthetic appeal, tailored to your vision and needs.',
     features: ['3D Modeling & Visualization', 'Sustainable Design Principles', 'Code Compliance', 'Interior Design'],
-    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    image: '/images/stock/architectural-design.jpg'
   },
   {
     icon: Hammer,
@@ -18,7 +20,7 @@ const services = [
     slug: 'construction',
     description: 'Expert construction services with attention to detail, quality materials, and timely delivery.',
     features: ['Project Management', 'Quality Control', 'Safety Compliance', 'Timeline Adherence'],
-    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    image: '/images/stock/construction-site.jpg'
   },
   {
     icon: Wrench,
@@ -26,7 +28,7 @@ const services = [
     slug: 'renovation',
     description: 'Transform existing spaces with modern upgrades while preserving architectural integrity.',
     features: ['Historic Preservation', 'Modern Upgrades', 'Space Optimization', 'Energy Efficiency'],
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    image: '/images/stock/renovation-project.jpg'
   },
   {
     icon: Package,
@@ -34,7 +36,7 @@ const services = [
     slug: 'materials-supply',
     description: 'Premium building materials sourced from trusted suppliers for lasting quality and durability.',
     features: ['Quality Sourcing', 'Competitive Pricing', 'Delivery Services', 'Technical Support'],
-    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    image: '/images/steel-bars.jpg'
   }
 ]
 
@@ -46,6 +48,11 @@ export default function Services() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path="/services"
+        title="Architecture & Construction Services"
+        description="Architectural design, construction, renovation and materials supply in Bengaluru — full-service delivery for residential and commercial projects."
+      />
       {/* Hero Section */}
       <section className="section-padding text-white" style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }}>
         <div className="container-custom text-center">
@@ -112,10 +119,11 @@ export default function Services() {
 
                 <div className={index % 2 === 1 ? 'lg:col-start-1' : ''}>
                   <div className="relative overflow-hidden rounded-xl shadow-xl">
-                    <img
+                    <SmartImage
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} services by Buildtecture in Bengaluru`}
                       className="w-full h-96 object-cover"
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                     />
                   </div>
                 </div>

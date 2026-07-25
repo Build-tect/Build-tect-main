@@ -1,0 +1,850 @@
+{
+  "/Mr. Ram Murat/updated view 2.jpg": {
+    "base": "/img/mr.-ram-murat/updated-view-2",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr. Ram Murat/updated view 3.jpg": {
+    "base": "/img/mr.-ram-murat/updated-view-3",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr. Rohan Velani/DOC-20251103-WA0038.jpg": {
+    "base": "/img/mr.-rohan-velani/doc-20251103-wa0038",
+    "w": 1920,
+    "h": 2400,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr. Rohan Velani/daughter room 2.jpg": {
+    "base": "/img/mr.-rohan-velani/daughter-room-2",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shiva/L1 01.jpg": {
+    "base": "/img/mr.shiva/l1-01",
+    "w": 1920,
+    "h": 2400,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/1ST BEDROOM VIEW.jpg": {
+    "base": "/img/mr.shridhar/1st-bedroom-view",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/E2.jpg": {
+    "base": "/img/mr.shridhar/e2",
+    "w": 1920,
+    "h": 2560,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/L2-2.jpg": {
+    "base": "/img/mr.shridhar/l2-2",
+    "w": 1920,
+    "h": 3320,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/MASTER BEDROOM  1 OP 2.jpg": {
+    "base": "/img/mr.shridhar/master-bedroom-1-op-2",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/MASTER BEDROOM OP 2.jpg": {
+    "base": "/img/mr.shridhar/master-bedroom-op-2",
+    "w": 1785,
+    "h": 1025,
+    "widths": [
+      480,
+      960,
+      1785
+    ]
+  },
+  "/Mr.Shridhar/guest bedroom-2.jpg": {
+    "base": "/img/mr.shridhar/guest-bedroom-2",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/kitchen-5.jpg": {
+    "base": "/img/mr.shridhar/kitchen-5",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/living room.jpg": {
+    "base": "/img/mr.shridhar/living-room",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/Mr.Shridhar/parents room.jpg": {
+    "base": "/img/mr.shridhar/parents-room",
+    "w": 1920,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/WhatsApp Image 2026-07-24 at 11.15.23 PM.jpeg": {
+    "base": "/img/whatsapp-image-2026-07-24-at-11.15.23-pm",
+    "w": 853,
+    "h": 873,
+    "widths": [
+      480,
+      853
+    ]
+  },
+  "/William john's pizza/elevation render 2.jpg": {
+    "base": "/img/william-johns-pizza/elevation-render-2",
+    "w": 1908,
+    "h": 1950,
+    "widths": [
+      480,
+      960,
+      1908
+    ]
+  },
+  "/buildtecture logo (2).png": {
+    "base": "/img/buildtecture-logo-2",
+    "w": 1920,
+    "h": 1920,
+    "widths": [
+      480,
+      960,
+      1920
+    ]
+  },
+  "/images/3d-elevation.jpg": {
+    "base": "/img/images/3d-elevation",
+    "w": 495,
+    "h": 619,
+    "widths": [
+      480,
+      495
+    ]
+  },
+  "/images/aac-blocks.jpg": {
+    "base": "/img/images/aac-blocks",
+    "w": 547,
+    "h": 365,
+    "widths": [
+      480,
+      547
+    ]
+  },
+  "/images/architectural-layout.jpg": {
+    "base": "/img/images/architectural-layout",
+    "w": 750,
+    "h": 427,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/images/automatic-door.jpg": {
+    "base": "/img/images/automatic-door",
+    "w": 500,
+    "h": 375,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/basic-elevation.jpg": {
+    "base": "/img/images/basic-elevation",
+    "w": 864,
+    "h": 385,
+    "widths": [
+      480,
+      864
+    ]
+  },
+  "/images/bathroom.jpg": {
+    "base": "/img/images/bathroom",
+    "w": 500,
+    "h": 400,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/brick.jpg": {
+    "base": "/img/images/brick",
+    "w": 447,
+    "h": 447,
+    "widths": [
+      447
+    ]
+  },
+  "/images/built-in-appliances.jpg": {
+    "base": "/img/images/built-in-appliances",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "/images/ceiling-fan.jpg": {
+    "base": "/img/images/ceiling-fan",
+    "w": 680,
+    "h": 680,
+    "widths": [
+      480,
+      680
+    ]
+  },
+  "/images/cement.jpg": {
+    "base": "/img/images/cement",
+    "w": 554,
+    "h": 554,
+    "widths": [
+      480,
+      554
+    ]
+  },
+  "/images/chandelier.jpg": {
+    "base": "/img/images/chandelier",
+    "w": 494,
+    "h": 620,
+    "widths": [
+      480,
+      494
+    ]
+  },
+  "/images/commode.jpg": {
+    "base": "/img/images/commode",
+    "w": 750,
+    "h": 750,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/images/electrical-drawing.jpg": {
+    "base": "/img/images/electrical-drawing",
+    "w": 378,
+    "h": 529,
+    "widths": [
+      378
+    ]
+  },
+  "/images/electrical-wiring.jpg": {
+    "base": "/img/images/electrical-wiring",
+    "w": 500,
+    "h": 265,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/epoxy-adhesive.jpg": {
+    "base": "/img/images/epoxy-adhesive",
+    "w": 450,
+    "h": 300,
+    "widths": [
+      450
+    ]
+  },
+  "/images/epoxy-floor.jpg": {
+    "base": "/img/images/epoxy-floor",
+    "w": 850,
+    "h": 850,
+    "widths": [
+      480,
+      850
+    ]
+  },
+  "/images/exterior-paint.jpg": {
+    "base": "/img/images/exterior-paint",
+    "w": 966,
+    "h": 725,
+    "widths": [
+      480,
+      960,
+      966
+    ]
+  },
+  "/images/false-ceiling.jpg": {
+    "base": "/img/images/false-ceiling",
+    "w": 1200,
+    "h": 799,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "/images/glass.jpg": {
+    "base": "/img/images/glass",
+    "w": 400,
+    "h": 300,
+    "widths": [
+      400
+    ]
+  },
+  "/images/granite-countertop.jpg": {
+    "base": "/img/images/granite-countertop",
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "/images/granite-floor.jpg": {
+    "base": "/img/images/granite-floor",
+    "w": 600,
+    "h": 450,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "/images/hardware.jpg": {
+    "base": "/img/images/hardware",
+    "w": 1000,
+    "h": 889,
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
+  "/images/hero-home.jpg": {
+    "base": "/img/images/hero-home",
+    "w": 1672,
+    "h": 941,
+    "widths": [
+      480,
+      960,
+      1672
+    ]
+  },
+  "/images/home-automation.jpg": {
+    "base": "/img/images/home-automation",
+    "w": 768,
+    "h": 399,
+    "widths": [
+      480,
+      768
+    ]
+  },
+  "/images/interior-design.jpg": {
+    "base": "/img/images/interior-design",
+    "w": 1200,
+    "h": 801,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "/images/jacuzzi-bathtub.jpg": {
+    "base": "/img/images/jacuzzi-bathtub",
+    "w": 564,
+    "h": 564,
+    "widths": [
+      480,
+      564
+    ]
+  },
+  "/images/kitchen-faucet.jpg": {
+    "base": "/img/images/kitchen-faucet",
+    "w": 1350,
+    "h": 800,
+    "widths": [
+      480,
+      960,
+      1350
+    ]
+  },
+  "/images/kitchen-sink.jpg": {
+    "base": "/img/images/kitchen-sink",
+    "w": 480,
+    "h": 345,
+    "widths": [
+      480
+    ]
+  },
+  "/images/landscape-design.jpg": {
+    "base": "/img/images/landscape-design",
+    "w": 554,
+    "h": 554,
+    "widths": [
+      480,
+      554
+    ]
+  },
+  "/images/led-lights.jpg": {
+    "base": "/img/images/led-lights",
+    "w": 400,
+    "h": 400,
+    "widths": [
+      400
+    ]
+  },
+  "/images/marble-floor.jpg": {
+    "base": "/img/images/marble-floor",
+    "w": 733,
+    "h": 418,
+    "widths": [
+      480,
+      733
+    ]
+  },
+  "/images/mcb-board.jpg": {
+    "base": "/img/images/mcb-board",
+    "w": 506,
+    "h": 395,
+    "widths": [
+      480,
+      506
+    ]
+  },
+  "/images/metallic-paint.jpg": {
+    "base": "/img/images/metallic-paint",
+    "w": 1024,
+    "h": 1024,
+    "widths": [
+      480,
+      960,
+      1024
+    ]
+  },
+  "/images/modular-kitchen.jpg": {
+    "base": "/img/images/modular-kitchen",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
+  "/images/nails-screws.jpg": {
+    "base": "/img/images/nails-screws",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "/images/plaster-of-paris.jpg": {
+    "base": "/img/images/plaster-of-paris",
+    "w": 600,
+    "h": 450,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "/images/plumbing-drawing.jpg": {
+    "base": "/img/images/plumbing-drawing",
+    "w": 736,
+    "h": 594,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "/images/portfolio1.jpg": {
+    "base": "/img/images/portfolio1",
+    "w": 447,
+    "h": 447,
+    "widths": [
+      447
+    ]
+  },
+  "/images/portfolio2.jpg": {
+    "base": "/img/images/portfolio2",
+    "w": 739,
+    "h": 415,
+    "widths": [
+      480,
+      739
+    ]
+  },
+  "/images/portfolio3.jpg": {
+    "base": "/img/images/portfolio3",
+    "w": 1933,
+    "h": 1289,
+    "widths": [
+      480,
+      960,
+      1920,
+      1933
+    ]
+  },
+  "/images/portfolio4.jpg": {
+    "base": "/img/images/portfolio4",
+    "w": 395,
+    "h": 506,
+    "widths": [
+      395
+    ]
+  },
+  "/images/premium-fans.jpg": {
+    "base": "/img/images/premium-fans",
+    "w": 1080,
+    "h": 1080,
+    "widths": [
+      480,
+      960,
+      1080
+    ]
+  },
+  "/images/premium-fittings.jpg": {
+    "base": "/img/images/premium-fittings",
+    "w": 736,
+    "h": 920,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "/images/primer.jpg": {
+    "base": "/img/images/primer",
+    "w": 1280,
+    "h": 853,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "/images/pvc-pipes.jpg": {
+    "base": "/img/images/pvc-pipes",
+    "w": 500,
+    "h": 500,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/ready-mix-concrete.jpg": {
+    "base": "/img/images/ready-mix-concrete",
+    "w": 596,
+    "h": 335,
+    "widths": [
+      480,
+      596
+    ]
+  },
+  "/images/sand.jpg": {
+    "base": "/img/images/sand",
+    "w": 1024,
+    "h": 1024,
+    "widths": [
+      480,
+      960,
+      1024
+    ]
+  },
+  "/images/sealants.jpg": {
+    "base": "/img/images/sealants",
+    "w": 596,
+    "h": 335,
+    "widths": [
+      480,
+      596
+    ]
+  },
+  "/images/shower-panel.jpg": {
+    "base": "/img/images/shower-panel",
+    "w": 500,
+    "h": 500,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/smart-mirror.jpg": {
+    "base": "/img/images/smart-mirror",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
+  "/images/steel-bars.jpg": {
+    "base": "/img/images/steel-bars",
+    "w": 766,
+    "h": 400,
+    "widths": [
+      480,
+      766
+    ]
+  },
+  "/images/stock/architectural-design.jpg": {
+    "base": "/img/images/stock/architectural-design",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/blog-construction-technology.jpg": {
+    "base": "/img/images/stock/blog-construction-technology",
+    "w": 1600,
+    "h": 1060,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/blog-material-selection.jpg": {
+    "base": "/img/images/stock/blog-material-selection",
+    "w": 1600,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/blog-natural-light.jpg": {
+    "base": "/img/images/stock/blog-natural-light",
+    "w": 1600,
+    "h": 1068,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/blog-sustainable-architecture.jpg": {
+    "base": "/img/images/stock/blog-sustainable-architecture",
+    "w": 1600,
+    "h": 2041,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/construction-site.jpg": {
+    "base": "/img/images/stock/construction-site",
+    "w": 1600,
+    "h": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/renovation-project.jpg": {
+    "base": "/img/images/stock/renovation-project",
+    "w": 1600,
+    "h": 2133,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/team-portrait-1.jpg": {
+    "base": "/img/images/stock/team-portrait-1",
+    "w": 1600,
+    "h": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/team-portrait-3.jpg": {
+    "base": "/img/images/stock/team-portrait-3",
+    "w": 1600,
+    "h": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/stock/team-portrait-4.jpg": {
+    "base": "/img/images/stock/team-portrait-4",
+    "w": 1600,
+    "h": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/structural-design.jpg": {
+    "base": "/img/images/structural-design",
+    "w": 1434,
+    "h": 1500,
+    "widths": [
+      480,
+      960,
+      1434
+    ]
+  },
+  "/images/structural-steel-beams.jpg": {
+    "base": "/img/images/structural-steel-beams",
+    "w": 1024,
+    "h": 683,
+    "widths": [
+      480,
+      960,
+      1024
+    ]
+  },
+  "/images/switches.jpg": {
+    "base": "/img/images/switches",
+    "w": 800,
+    "h": 448,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "/images/texture-paint.jpg": {
+    "base": "/img/images/texture-paint",
+    "w": 1536,
+    "h": 1024,
+    "widths": [
+      480,
+      960,
+      1536
+    ]
+  },
+  "/images/upvc-window.jpg": {
+    "base": "/img/images/upvc-window",
+    "w": 980,
+    "h": 735,
+    "widths": [
+      480,
+      960,
+      980
+    ]
+  },
+  "/images/vinyl-floor.jpg": {
+    "base": "/img/images/vinyl-floor",
+    "w": 554,
+    "h": 554,
+    "widths": [
+      480,
+      554
+    ]
+  },
+  "/images/wall-cladding.jpg": {
+    "base": "/img/images/wall-cladding",
+    "w": 499,
+    "h": 500,
+    "widths": [
+      480,
+      499
+    ]
+  },
+  "/images/wall-paint.jpg": {
+    "base": "/img/images/wall-paint",
+    "w": 643,
+    "h": 477,
+    "widths": [
+      480,
+      643
+    ]
+  },
+  "/images/wash-basin.jpg": {
+    "base": "/img/images/wash-basin",
+    "w": 563,
+    "h": 751,
+    "widths": [
+      480,
+      563
+    ]
+  },
+  "/images/waterproofing.jpg": {
+    "base": "/img/images/waterproofing",
+    "w": 500,
+    "h": 375,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/wood-floor.jpg": {
+    "base": "/img/images/wood-floor",
+    "w": 490,
+    "h": 408,
+    "widths": [
+      480,
+      490
+    ]
+  },
+  "/images/wooden-door.jpg": {
+    "base": "/img/images/wooden-door",
+    "w": 1408,
+    "h": 2000,
+    "widths": [
+      480,
+      960,
+      1408
+    ]
+  }
+}

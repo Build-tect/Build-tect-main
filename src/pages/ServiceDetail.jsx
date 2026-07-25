@@ -1,12 +1,16 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Check, Clock, Users, Award } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
+import JsonLd, { breadcrumbs, SITE_URL } from '../components/ui/JsonLd'
 
 const serviceData = {
   'architectural-design': {
     title: 'Architectural Design',
     subtitle: 'Innovative designs that blend functionality with aesthetic appeal',
-    hero: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    metaDescription: "Architectural design in Bengaluru — concept sketches, 3D visualisation, detailed drawings and permit support for residential and commercial projects.",
+    hero: '/images/stock/architectural-design.jpg',
     overview: 'Our architectural design services combine creativity with technical expertise to create spaces that are both beautiful and functional. We work closely with clients to understand their vision and translate it into innovative designs that exceed expectations.',
     process: [
       { step: 'Consultation', description: 'Initial meeting to understand your vision, needs, and budget' },
@@ -42,7 +46,8 @@ const serviceData = {
   'construction': {
     title: 'Construction Services',
     subtitle: 'Expert construction with attention to detail and quality materials',
-    hero: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    metaDescription: "Construction services in Bengaluru — project management, quality control, safety compliance and on-schedule delivery for homes and commercial builds.",
+    hero: '/images/stock/construction-site.jpg',
     overview: 'Our construction services deliver exceptional quality through meticulous planning, skilled craftsmanship, and rigorous project management. We handle projects of all sizes, from residential homes to large commercial developments.',
     process: [
       { step: 'Pre-Construction Planning', description: 'Detailed project planning, scheduling, and resource allocation' },
@@ -78,7 +83,8 @@ const serviceData = {
   'renovation': {
     title: 'Renovation & Restoration',
     subtitle: 'Transform existing spaces while preserving architectural integrity',
-    hero: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    metaDescription: "Renovation and restoration in Bengaluru — modernise existing spaces, upgrade building systems and preserve original architectural character.",
+    hero: '/images/stock/renovation-project.jpg',
     overview: 'Our renovation services breathe new life into existing structures, combining modern functionality with respect for original architectural character. We specialize in both historic preservation and contemporary updates.',
     process: [
       { step: 'Assessment & Planning', description: 'Thorough evaluation of existing conditions and renovation potential' },
@@ -114,7 +120,8 @@ const serviceData = {
   'materials-supply': {
     title: 'Materials Supply',
     subtitle: 'Premium building materials sourced from trusted suppliers worldwide',
-    hero: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    metaDescription: "Building materials supply in Bengaluru — quality sourcing, competitive pricing, delivery and technical support for construction projects.",
+    hero: '/images/steel-bars.jpg',
     overview: 'Our materials supply division provides access to premium building materials from trusted suppliers worldwide. We ensure quality, sustainability, and competitive pricing for all your construction needs.',
     process: [
       { step: 'Needs Assessment', description: 'Understanding your project requirements and specifications' },
@@ -164,12 +171,50 @@ export default function ServiceDetail() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path={`/services/${slug}`}
+        title={service.title}
+        description={service.metaDescription || service.subtitle}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service.title,
+          description: service.overview,
+          serviceType: service.title,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          areaServed: { '@type': 'City', name: 'Bengaluru' },
+          url: `${SITE_URL}/services/${slug}`,
+        }}
+      />
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Services', path: '/services' },
+          { name: service.title },
+        ])}
+      />
+      {service.faqs?.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: service.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          }}
+        />
+      )}
       {/* Hero Section */}
       <section className="relative h-96 overflow-hidden">
-        <img
+        <SmartImage
           src={service.hero}
-          alt={service.title}
+          alt={`${service.title} by Buildtecture in Bengaluru`}
           className="w-full h-full object-cover"
+          sizes="100vw"
+          priority
         />
         <div className="absolute inset-0 bg-black/50"></div>
         <div className="absolute inset-0 flex items-center">
@@ -191,6 +236,9 @@ export default function ServiceDetail() {
               </h1>
               <p className="text-xl text-gray-200 max-w-2xl">
                 {service.subtitle}
+              </p>
+              <p className="mt-3 text-base text-gray-300 max-w-2xl">
+                Serving residential and commercial clients across Bengaluru and Karnataka.
               </p>
             </motion.div>
           </div>

@@ -2,13 +2,15 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
 
 const projects = [
   {
     id: 1,
     title: 'Mr. Shridhar Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     image: '/Mr.Shridhar/living room.jpg',
     images: [
@@ -28,7 +30,7 @@ const projects = [
     id: 2,
     title: 'Mr. Ram Murat Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     image: '/Mr. Ram Murat/updated view 2.jpg',
     images: [
@@ -41,7 +43,7 @@ const projects = [
     id: 3,
     title: 'Mr. Rohan Velani Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     image: '/Mr. Rohan Velani/daughter room 2.jpg',
     images: [
@@ -54,7 +56,7 @@ const projects = [
     id: 4,
     title: 'Mr. Shiva Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     image: '/Mr.Shiva/L1 01.jpg',
     images: [
@@ -66,7 +68,7 @@ const projects = [
     id: 5,
     title: "William John's Pizza",
     category: 'Commercial',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     image: "/William john's pizza/elevation render 2.jpg",
     images: [
@@ -91,6 +93,11 @@ export default function Projects() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path="/projects"
+        title="Architecture Projects in Bengaluru"
+        description="Explore Buildtecture's portfolio of residential and commercial architecture projects in Bengaluru — thoughtfully designed, expertly built spaces."
+      />
       {/* Hero Section */}
       <section className="section-padding text-white" style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }}>
         <div className="container-custom text-center">
@@ -99,7 +106,7 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: '#D8AE90' }}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Our Projects
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
@@ -170,10 +177,12 @@ export default function Projects() {
                 >
                   <Link to={`/projects/${project.slug}`}>
                     <div className="relative overflow-hidden">
-                      <motion.img
+                      <SmartImage
+                        as={motion.img}
                         src={project.image}
                         alt={project.title}
                         className="w-full h-64 object-cover"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         whileHover={{ scale: 1.1 }}
                         transition={{ duration: 0.4 }}
                       />

@@ -120,7 +120,7 @@ export default function Hero({ background = true }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
               className="block sm:inline"
-              style={{ fontFamily: 'Montserrat', fontWeight: 700, color: '#F5F0E8' }}
+              style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, color: '#F5F0E8' }}
             >
               Buildtecture —{' '}
             </motion.span>
@@ -262,8 +262,8 @@ export default function Hero({ background = true }) {
             key={i}
             className="absolute w-1 h-1 bg-white/20 rounded-full"
             initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
+              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1280),
+              y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800),
               opacity: 0
             }}
             animate={{

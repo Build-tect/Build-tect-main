@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buildtecture — SEO Verification Report</title>
+<style>
+  :root{
+    --bg:#0d1014; --card:#151a20; --card2:#1c232b; --line:#28313b;
+    --ink:#eef2f6; --ink2:#94a2b3; --ink3:#65727f;
+    --gold:#D9B08C; --blue:#5b9bff; --good:#5fcf8e; --warn:#f0b95c; --bad:#ff7a7a;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:light){
+    :root{
+      --bg:#f6f7f9; --card:#ffffff; --card2:#f0f2f5; --line:#dde3ea;
+      --ink:#151b22; --ink2:#5a6673; --ink3:#828e9b;
+      --gold:#a97b52; --blue:#1363DF; --good:#2f9e63; --warn:#a97f19; --bad:#c1121f;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:44px 22px 90px}
+
+  .mast{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;
+        border-bottom:1px solid var(--line);padding-bottom:30px}
+  .mast .kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .mast h1{margin:0 0 10px;font-size:clamp(25px,4vw,36px);letter-spacing:-.022em;line-height:1.12}
+  .mast p{margin:0;color:var(--ink2);max-width:46ch;font-size:15px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font:500 12px/1.5 var(--mono);color:var(--ink3)}
+
+  .dial{position:relative;width:168px;height:168px;flex:none}
+  .dial svg{transform:rotate(-90deg)}
+  .dial .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dial .num{font:700 46px/1 ui-sans-serif,system-ui;letter-spacing:-.03em}
+  .dial .den{font:600 11px/1 var(--mono);color:var(--ink3);margin-top:6px;letter-spacing:.12em}
+
+  .bars{margin:36px 0 8px}
+  .bar{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .bar:last-child{border-bottom:0}
+  .bar .nm{font-weight:600;font-size:15px}
+  .bar .sc{font:700 15px var(--mono);letter-spacing:-.01em}
+  .bar .track{grid-column:1/-1;height:6px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px}
+  .bar .note{grid-column:1/-1;font-size:13.5px;color:var(--ink2);margin-top:2px}
+
+  h2{font-size:20px;letter-spacing:-.015em;margin:52px 0 6px}
+  .lede{color:var(--ink2);margin:0 0 18px;font-size:15px}
+  p{margin:0 0 14px}
+  code{font:500 .87em var(--mono);background:var(--card2);padding:.15em .42em;border-radius:4px;word-break:break-word}
+
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:9px;margin:18px 0}
+  .v{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px 12px 36px;position:relative;font-size:14px}
+  .v::before{content:"";position:absolute;left:13px;top:15px;width:13px;height:7px;
+    border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+  .v b{display:block;font-size:14px;margin-bottom:1px}
+  .v span{color:var(--ink3);font:500 12px var(--mono)}
+
+  .open{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+        border-radius:11px;padding:22px 24px;margin:18px 0}
+  .open .oh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+  .open .ot{font-size:18px;font-weight:650;letter-spacing:-.012em;flex:1;min-width:200px}
+  .pill{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+        padding:6px 10px;border-radius:99px;background:rgba(217,176,140,.15);color:var(--gold);white-space:nowrap}
+  .pill.off{background:rgba(91,155,255,.14);color:var(--blue)}
+  .open ul{margin:10px 0 0;padding-left:19px}
+  .open li{margin-bottom:7px}
+
+  .minor{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:10px 0}
+  .minor b{display:block;margin-bottom:4px;font-size:15px}
+  .minor p{margin:0;color:var(--ink2);font-size:14.5px}
+  .minor .ev{display:block;margin-top:7px;font:500 12px var(--mono);color:var(--ink3)}
+
+  .tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+  th{background:var(--card2);font:600 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  tr:last-child td{border-bottom:0}
+  td.n{font:600 13px var(--mono);white-space:nowrap}
+
+  .note{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:22px 0;font-size:14.5px;color:var(--ink2)}
+  .note b{color:var(--ink)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;font-family:var(--mono)}
+
+  @media print{
+    body{background:#fff;color:#000}
+    .wrap{max-width:none;padding:0}
+    .v,.open,.minor,.note,.bar{break-inside:avoid;background:#fff}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="mast">
+  <div>
+    <div class="kicker">Verification Audit · Round 3</div>
+    <h1>Buildtecture</h1>
+    <p>Independent re-audit of the built output. Every claim below was measured directly against the 27 prerendered pages in <code>dist/</code> — not inferred.</p>
+    <div class="facts">
+      <span>buildtecture.in</span><span>25 Jul 2026</span><span>27 pages</span><span>Local · Bengaluru</span>
+    </div>
+  </div>
+  <div class="dial">
+    <svg width="168" height="168" viewBox="0 0 168 168">
+      <circle cx="84" cy="84" r="72" fill="none" stroke="var(--card2)" stroke-width="13"/>
+      <circle cx="84" cy="84" r="72" fill="none" stroke="var(--gold)" stroke-width="13"
+              stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="58.8"/>
+    </svg>
+    <div class="val"><div class="num">87</div><div class="den">OUT OF 100</div></div>
+  </div>
+</div>
+
+<h2>Where the site stands</h2>
+<p class="lede">Short version: the code-side work is essentially finished, and finished well. What is holding the number below 90 is not on-page quality — it is two things that cannot be settled from a text editor.</p>
+<p>The build ships <b>27 prerendered pages</b> with genuinely clean fundamentals: unique titles and descriptions on every single page, exactly one H1 each, complete alt coverage across all 243 images, canonical and social tags throughout, and 61 valid JSON-LD blocks. I checked each of those individually rather than taking the previous report's word for it, and they hold up.</p>
+<p>The remaining gap is <b>off-site presence</b> — principally an unverified Google Business Profile — and <b>unmeasured live performance</b>. Both are real constraints on ranking, and neither can be closed by another commit.</p>
+
+<div class="bars">
+  <div class="bar">
+    <span class="nm">Technical foundation</span><span class="sc">96</span>
+    <div class="track"><div class="fill" style="width:96%;background:var(--good)"></div></div>
+    <div class="note">Prerendering active via <code>vite-react-ssg</code>. Sitemap holds exactly 27 URLs, matching the 27 built pages one-for-one. Domain is consistent everywhere; robots.txt is clean with no crawl-delay.</div>
+  </div>
+  <div class="bar">
+    <span class="nm">On-page &amp; markup</span><span class="sc">94</span>
+    <div class="track"><div class="fill" style="width:94%;background:var(--good)"></div></div>
+    <div class="note">27/27 unique titles and descriptions, all within length limits. One H1 per page. 243/243 images carry alt text and explicit dimensions. Held back only by three thin descriptions.</div>
+  </div>
+  <div class="bar">
+    <span class="nm">Structured data</span><span class="sc">93</span>
+    <div class="track"><div class="fill" style="width:93%;background:var(--good)"></div></div>
+    <div class="note">61 JSON-LD blocks. The <code>GeneralContractor</code> entity is unusually complete — offer catalogue, opening hours, service area, and <code>knowsAbout</code> all present and statically rendered.</div>
+  </div>
+  <div class="bar">
+    <span class="nm">Delivery &amp; speed</span><span class="sc">80</span>
+    <div class="track"><div class="fill" style="width:80%;background:var(--warn)"></div></div>
+    <div class="note">Image pipeline is textbook — 243 <code>&lt;picture&gt;</code> elements, WebP with JPEG fallback, responsive srcset, lazy below the fold, hero eager with high priority. Offset by 527 KB of JavaScript in only five chunks, and no live field data yet.</div>
+  </div>
+  <div class="bar">
+    <span class="nm">Off-site &amp; local signals</span><span class="sc">63</span>
+    <div class="track"><div class="fill" style="width:63%;background:var(--bad)"></div></div>
+    <div class="note">The binding constraint. No verified Google Business Profile, no directory citations, no earned links. For a city-specific construction firm this is the difference between ranking and not.</div>
+  </div>
+</div>
+
+<h2>The one thing that actually matters now</h2>
+<p class="lede">Everything else in this report is refinement. This is the item with real revenue attached.</p>
+
+<div class="open">
+  <div class="oh"><span class="ot">Google Business Profile is not verified</span><span class="pill">Open</span><span class="pill off">Off-site</span></div>
+  <p>For "construction company near me", "architects in Bengaluru", and every equivalent query, the local map pack sits above the organic results. Entry to that pack requires a <b>verified</b> Google Business Profile. Without one the site cannot appear there at all, regardless of how good the code is — and the code is now good.</p>
+  <p style="margin-bottom:6px"><b>What to do, in order:</b></p>
+  <ul>
+    <li><b>Claim and verify the profile.</b> Postcard or phone verification, using the exact business name <i>Buildtecture</i>. This is the gate on everything below it.</li>
+    <li><b>Match the details to the site byte-for-byte.</b> The schema already publishes <code>+91-96067-37378</code>, Bengaluru, Karnataka, IN, and hours of Mon–Fri 08:00–18:00, Sat 09:00–16:00. Any drift between profile and schema weakens both.</li>
+    <li><b>Pick categories deliberately.</b> Primary <i>General Contractor</i>; secondary <i>Architect</i>, <i>Interior Designer</i>, <i>Renovation Service</i> — mirroring the four services already in the offer catalogue.</li>
+    <li><b>Load real project photography.</b> The site already holds genuine shots of the Shridhar residence and the William John's Pizza build. Geotagged, they double as profile content.</li>
+    <li><b>Build a review flow.</b> Ten to fifteen genuine reviews is roughly the threshold where local ranking starts to move. Ask at project handover, when goodwill peaks.</li>
+    <li><b>Add consistent citations</b> across Justdial, IndiaMART, Sulekha and the local trade directories, using identical name, address and phone.</li>
+  </ul>
+</div>
+
+<div class="note">
+  <p style="margin:0"><b>What this is worth.</b> Off-site carries 15% of the weighting and currently scores 63. A verified profile with photographs and a working review flow realistically lifts that to the mid-eighties — which moves the overall figure to roughly <b>90–91</b>. It is the only remaining change on the list that shifts the score by more than a point.</p>
+</div>
+
+<h2>Minor items worth closing</h2>
+<p class="lede">Genuine but small. None of these are blocking anything.</p>
+
+<div class="minor">
+  <b>Three package descriptions are too short to earn their SERP space</b>
+  <p>The three package pages carry descriptions of 54, 64 and 64 characters, against roughly 150 available. They are accurate, just brief — and short descriptions invite Google to discard them and synthesise its own snippet instead. Extending each to 140–155 characters with a location cue and a reason to click is a twenty-minute fix.</p>
+  <span class="ev">Measured across dist/ — the previous audit checked descriptions against the maximum length but not the minimum, so these passed unnoticed.</span>
+</div>
+
+<div class="minor">
+  <b>JavaScript ships as five chunks with no route-level splitting</b>
+  <p>527 KB total, with a 226 KB application chunk. Because pages are prerendered this does not delay content becoming <i>visible</i>, which is why it is a minor item rather than a serious one — but it does delay interactivity, and Interaction to Next Paint is a Core Web Vital. Converting route imports to <code>React.lazy</code> would cut the initial payload appreciably.</p>
+  <span class="ev">dist/assets — app 226 KB · vendor 138 KB · animations 100 KB · router 63 KB</span>
+</div>
+
+<div class="minor">
+  <b>No AVIF tier above the existing WebP</b>
+  <p>The <code>&lt;picture&gt;</code> elements are already correctly structured, so adding an AVIF source is a one-line change to the image pipeline. Typical additional saving is 20–30% over WebP on photographic content, and the fallback chain means older browsers are unaffected.</p>
+  <span class="ev">218 WebP files present · zero AVIF references across all 27 pages</span>
+</div>
+
+<div class="minor">
+  <b>A handful of WebP files remain heavy</b>
+  <p>The largest sit at 516 KB, 498 KB and 463 KB. Responsive srcset means most visitors never fetch these particular variants, so real-world impact is limited — but re-encoding the top ten at a slightly lower quality would trim the deploy footprint without any visible difference.</p>
+  <span class="ev">elevation-render-2-1908.webp · l1-01-1920.webp · structural-design-1434.webp</span>
+</div>
+
+<h2>Verified clean</h2>
+<p class="lede">Checked individually against the built output. Listed because these are the things that usually fail, and here they do not.</p>
+
+<div class="vgrid">
+  <div class="v"><b>27 pages prerendered</b><span>real HTML, no JS required</span></div>
+  <div class="v"><b>27/27 unique titles</b><span>zero duplicates</span></div>
+  <div class="v"><b>27/27 unique descriptions</b><span>zero duplicates</span></div>
+  <div class="v"><b>Exactly one H1 per page</b><span>27 H1s / 27 pages</span></div>
+  <div class="v"><b>Full alt coverage</b><span>243 / 243 images</span></div>
+  <div class="v"><b>Canonical on every page</b><span>27 / 27</span></div>
+  <div class="v"><b>Open Graph complete</b><span>27 / 27</span></div>
+  <div class="v"><b>Twitter cards complete</b><span>27 / 27</span></div>
+  <div class="v"><b>61 JSON-LD blocks</b><span>statically rendered</span></div>
+  <div class="v"><b>Sitemap matches build</b><span>27 URLs, 27 pages</span></div>
+  <div class="v"><b>Single consistent domain</b><span>buildtecture.in throughout</span></div>
+  <div class="v"><b>robots.txt clean</b><span>no crawl-delay, sitemap linked</span></div>
+  <div class="v"><b>Explicit image dimensions</b><span>243 / 243 — CLS controlled</span></div>
+  <div class="v"><b>Responsive srcset</b><span>243 / 243</span></div>
+  <div class="v"><b>Correct lazy strategy</b><span>223 lazy, hero eager</span></div>
+  <div class="v"><b>Hero prioritised</b><span>fetchpriority=high</span></div>
+  <div class="v"><b>WebP with fallback</b><span>243 picture elements</span></div>
+  <div class="v"><b>Real contact details</b><span>no placeholders remain</span></div>
+</div>
+
+<h2>How this was measured</h2>
+<div class="tw">
+<table>
+  <tr><th>Area</th><th>Method</th><th>Result</th></tr>
+  <tr><td>Prerendering</td><td>Counted and parsed every <code>.html</code> in <code>dist/</code></td><td class="n">27 pages</td></tr>
+  <tr><td>Title / description</td><td>Extracted and deduplicated across all pages</td><td class="n">27 / 27 unique</td></tr>
+  <tr><td>Heading structure</td><td>Counted <code>&lt;h1&gt;</code> per rendered page</td><td class="n">1 each</td></tr>
+  <tr><td>Images</td><td>Tag-level parse for alt, width, srcset, loading</td><td class="n">243 tags</td></tr>
+  <tr><td>Structured data</td><td>Counted <code>application/ld+json</code> blocks</td><td class="n">61 blocks</td></tr>
+  <tr><td>Sitemap integrity</td><td>Compared <code>&lt;loc&gt;</code> entries to built routes</td><td class="n">27 = 27</td></tr>
+  <tr><td>Weight</td><td>Filesystem measurement of assets</td><td class="n">527 KB JS</td></tr>
+</table>
+</div>
+
+<div class="note">
+  <p style="margin:0 0 10px"><b>Two limits on this report, stated plainly.</b></p>
+  <p style="margin:0 0 8px">The performance figure is an assessment of <i>delivery technique</i>, not measured field data. The image pipeline is built correctly and the markup is right, but no Core Web Vitals reading has been taken against the deployed URL. Run PageSpeed Insights on the live site before treating 80 as settled — real LCP and INP numbers could move it either way.</p>
+  <p style="margin:0">The off-site score reflects an absence of evidence rather than confirmed absence. I audited the codebase; I could not see a Google Business Profile dashboard, a backlink index, or Search Console. If a verified profile already exists, that score and the overall figure both rise.</p>
+</div>
+
+<footer>
+  Buildtecture · SEO verification round 3 · 25 July 2026 · measured against 27 prerendered pages in dist/
+</footer>
+
+</div>
+</body>
+</html>

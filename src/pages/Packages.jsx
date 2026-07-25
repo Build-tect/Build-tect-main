@@ -1,151 +1,129 @@
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
 
 const packages = [
   {
     id: 'basic',
-    name: 'Basic',
-    tagline: 'Essential quality for smart budgets',
-    price: 'Starting from ₹1,599/sq ft',
-    color: 'from-slate-700 to-slate-900',
-    accent: 'bg-slate-600',
-    border: 'border-slate-200 hover:border-slate-400',
-    highlights: [
-      'Architectural Layout (2D)',
-      'Basic Elevation',
-      'Structural Design',
-      'Standard Materials',
-      'Essential Fixtures & Fittings',
-    ]
+    title: 'Basic Package',
+    description: 'Essential materials and services for standard construction projects with quality and affordability.',
+    image: '/images/architectural-layout.jpg'
   },
   {
     id: 'classic',
-    name: 'Classic',
-    tagline: 'Balanced design with superior finishes',
-    price: 'Starting from ₹1,999/sq ft',
-    color: 'from-amber-700 to-amber-900',
-    accent: 'bg-amber-700',
-    border: 'border-amber-200 hover:border-amber-400',
-    badge: 'Most Popular',
-    highlights: [
-      '3D Elevation & Interior Views',
-      'Electrical & Plumbing Drawings',
-      'Premium Material Selection',
-      'Custom Kitchen & Bath Fittings',
-      'Interior Design Consultation',
-    ]
+    title: 'Classic Package',
+    description: 'Enhanced materials and premium finishes for elevated quality construction with better aesthetics.',
+    image: '/images/3d-elevation.jpg'
   },
   {
     id: 'premium',
-    name: 'Premium',
-    tagline: 'Luxury living with no compromises',
-    price: 'Starting from ₹2,499/sq ft',
-    color: 'from-zinc-800 to-black',
-    accent: 'bg-zinc-700',
-    border: 'border-zinc-200 hover:border-zinc-500',
-    highlights: [
-      'Full 3D Walkthrough & Renders',
-      'Landscape & Home Automation',
-      'Premium Imported Materials',
-      'Jacuzzi, False Ceiling & More',
-      'Dedicated Project Manager',
-    ]
+    title: 'Premium Package',
+    description: 'Luxury materials with premium finishes for high-end construction and sophisticated design.',
+    image: '/images/interior-design.jpg'
   }
 ]
 
 export default function Packages() {
   return (
-    <div className="pt-20 min-h-screen bg-gray-50">
-      {/* Hero */}
-      <section
-        className="section-padding text-white"
-        style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }}
-      >
+    <div className="pt-20 bg-[#F7F5F1]">
+      <SEO
+        path="/packages"
+        title="Construction Packages"
+        description="Choose from Buildtecture's Basic, Classic and Premium construction packages — transparent inclusions, designs, drawings and materials for every budget."
+      />
+      {/* Hero Section */}
+      <section className="py-16 bg-[#F1EDE8]">
         <div className="container-custom text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4" style={{ color: '#D8AE90' }}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#1a1a1a] mb-6">
               Our Packages
             </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Choose the package that fits your vision and budget. Every package is crafted
-              with Buildtecture's commitment to quality and detail.
+            <p className="text-xl text-[#666666] max-w-3xl mx-auto">
+              Choose from our carefully curated packages designed to meet your construction needs and budget.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Package Cards */}
-      <section className="section-padding">
+      {/* Packages Grid */}
+      <section className="py-20">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {packages.map((pkg, index) => (
               <motion.div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className={`relative bg-white rounded-2xl shadow-lg border-2 ${pkg.border} transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -12 }}
+                className="bg-white rounded-[20px] shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer"
               >
-                {/* Popular badge */}
-                {pkg.badge && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="bg-amber-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md tracking-wide">
-                      {pkg.badge}
-                    </span>
+                <Link to={`/packages/${pkg.id}`} className="block">
+                  {/* Image */}
+                  <div className="relative overflow-hidden h-72">
+                    <SmartImage
+                      as={motion.img}
+                      src={pkg.image}
+                      alt={pkg.title}
+                      className="w-full h-full object-cover"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.4 }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                )}
 
-                {/* Card header */}
-                <div className={`bg-gradient-to-br ${pkg.color} rounded-t-2xl p-8 text-white text-center`}>
-                  <h2 className="text-3xl font-bold mb-2">{pkg.name}</h2>
-                  <p className="text-white/80 text-sm">{pkg.tagline}</p>
-                  <p className="mt-4 font-semibold text-white/90 text-base">{pkg.price}</p>
-                </div>
+                  {/* Content */}
+                  <div className="p-8">
+                    <h3 className="text-2xl font-serif font-bold text-[#1a1a1a] mb-4">
+                      {pkg.title}
+                    </h3>
+                    
+                    <p className="text-[#666666] mb-6 leading-relaxed">
+                      {pkg.description}
+                    </p>
 
-                {/* Highlights */}
-                <div className="p-6 flex-1 flex flex-col">
-                  <ul className="space-y-3 flex-1">
-                    {pkg.highlights.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
-                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    to={`/packages/${pkg.id}`}
-                    className="mt-8 flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold text-white transition-all duration-200 hover:opacity-90 hover:gap-3 group"
-                    style={{ background: `var(--color-accent, #B07D56)` }}
-                  >
-                    View {pkg.name} Package
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                    {/* Button */}
+                    <div className="inline-flex items-center space-x-2 bg-[#B7875A] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#9C6D46] transition-colors">
+                      <span>View Details</span>
+                      <ArrowRight className="w-5 h-5" />
+                    </div>
+                  </div>
+                </Link>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-white border-t border-gray-100">
+      {/* CTA Section */}
+      <section className="py-16 bg-[#F1EDE8]">
         <div className="container-custom text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-3">Not sure which package suits you?</h3>
-            <p className="text-gray-500 mb-6">Talk to our team and we'll help you choose the right fit.</p>
-            <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
-              Get a Free Consultation
+            <h2 className="text-3xl md:text-4xl font-serif text-[#1a1a1a] mb-6">
+              Need Help Choosing the Right Package?
+            </h2>
+            <p className="text-xl text-[#666666] mb-8 max-w-2xl mx-auto">
+              Our experts are here to guide you through the selection process and customize a package that fits your needs.
+            </p>
+            <Link
+              to="/contact"
+              className="bg-[#B7875A] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#9C6D46] transition-colors inline-flex items-center space-x-2"
+            >
+              <span>Get Expert Advice</span>
+              <ArrowRight className="w-5 h-5" />
             </Link>
           </motion.div>
         </div>

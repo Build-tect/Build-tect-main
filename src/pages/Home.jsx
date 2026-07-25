@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { 
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
+import {
   ArrowRight, 
   Star,
   Building2,
@@ -11,22 +13,13 @@ import {
   Users,
   Wrench,
   CheckCircle,
-  Clock,
   Phone,
   Mail,
-  MapPin,
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube,
-  ChevronLeft,
-  ChevronRight,
-  TrendingUp,
-  Award,
-  Target
+  MapPin
 } from 'lucide-react'
 
-const portfolioProjects = [
+// Projects data for Featured Projects carousel
+const featuredProjects = [
   {
     id: 1,
     title: 'Mr. Shridhar Residence',
@@ -36,10 +29,10 @@ const portfolioProjects = [
   },
   {
     id: 2,
-    title: 'Mr. Ram Murat Residence',
-    category: 'Residential',
-    image: '/Mr. Ram Murat/updated view 2.jpg',
-    slug: 'mr-ram-murat-residence'
+    title: "William John's Pizza",
+    category: 'Commercial',
+    image: "/William john's pizza/elevation render 2.jpg",
+    slug: 'william-johns-pizza'
   },
   {
     id: 3,
@@ -50,64 +43,76 @@ const portfolioProjects = [
   },
   {
     id: 4,
+    title: 'Mr. Ram Murat Project',
+    category: 'Residential',
+    image: '/Mr. Ram Murat/updated view 2.jpg',
+    slug: 'mr-ram-murat-residence'
+  },
+  {
+    id: 5,
     title: 'Mr. Shiva Residence',
     category: 'Residential',
     image: '/Mr.Shiva/L1 01.jpg',
     slug: 'mr-shiva-residence'
+  }
+]
+
+// Portfolio images for infinite scroll
+const portfolioImages = [
+  { 
+    image: '/Mr.Shridhar/living room.jpg', 
+    slug: 'mr-shridhar-residence',
+    title: 'Modern Luxury Villa',
+    description: 'A contemporary luxury residence designed for comfort and elegance.'
   },
-  {
-    id: 5,
-    title: "William John's Pizza",
-    category: 'Commercial',
-    image: "/William john's pizza/elevation render 2.jpg",
-    slug: 'william-johns-pizza'
+  { 
+    image: "/William john's pizza/elevation render 2.jpg", 
+    slug: 'william-johns-pizza',
+    title: 'Commercial Building',
+    description: 'Modern commercial architecture focused on innovation and efficiency.'
+  },
+  { 
+    image: '/Mr. Rohan Velani/daughter room 2.jpg', 
+    slug: 'mr-rohan-velani-residence',
+    title: 'Minimal Bedroom Design',
+    description: 'A peaceful bedroom featuring clean lines and premium finishes.'
+  },
+  { 
+    image: '/Mr. Ram Murat/updated view 2.jpg', 
+    slug: 'mr-ram-murat-residence',
+    title: 'Modern Luxury Villa',
+    description: 'A contemporary luxury residence designed for comfort and elegance.'
+  },
+  { 
+    image: '/Mr.Shridhar/MASTER BEDROOM OP 2.jpg', 
+    slug: 'mr-shridhar-residence',
+    title: 'Premium Interior Design',
+    description: 'Elegant interior spaces crafted with modern aesthetics and functionality.'
+  },
+  { 
+    image: '/Mr.Shridhar/kitchen-5.jpg', 
+    slug: 'mr-shridhar-residence',
+    title: 'Premium Interior Design',
+    description: 'Elegant interior spaces crafted with modern aesthetics and functionality.'
+  },
+  { 
+    image: '/Mr.Shridhar/1ST BEDROOM VIEW.jpg', 
+    slug: 'mr-shridhar-residence',
+    title: 'Minimal Bedroom Design',
+    description: 'A peaceful bedroom featuring clean lines and premium finishes.'
+  },
+  { 
+    image: '/Mr.Shiva/L1 01.jpg', 
+    slug: 'mr-shiva-residence',
+    title: 'Modern Luxury Villa',
+    description: 'A contemporary luxury residence designed for comfort and elegance.'
   }
 ]
 
 export default function Home() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0)
-  const portfolioScrollRef = useRef(null)
-  const autoScrollRef = useRef(null)
-  const isPausedRef = useRef(false)
-  const posRef = useRef(0)
-
-  // Continuous auto-scroll via rAF
-  useEffect(() => {
-    const el = portfolioScrollRef.current
-    if (!el) return
-    const speed = 1.2 // px per frame — increase for faster
-
-    const step = () => {
-      if (!isPausedRef.current && el) {
-        posRef.current += speed
-        // Seamless loop: when we've scrolled through the first copy, jump back
-        const half = el.scrollWidth / 2
-        if (posRef.current >= half) posRef.current -= half
-        el.scrollLeft = posRef.current
-      }
-      autoScrollRef.current = requestAnimationFrame(step)
-    }
-
-    autoScrollRef.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(autoScrollRef.current)
-  }, [])
-
-  const scrollPortfolio = (dir) => {
-    if (!portfolioScrollRef.current) return
-    isPausedRef.current = true
-    posRef.current = portfolioScrollRef.current.scrollLeft
-    portfolioScrollRef.current.scrollBy({
-      left: dir === 'left' ? -440 : 440,
-      behavior: 'smooth'
-    })
-    // Resume auto-scroll after 2 s
-    setTimeout(() => {
-      if (portfolioScrollRef.current) {
-        posRef.current = portfolioScrollRef.current.scrollLeft
-      }
-      isPausedRef.current = false
-    }, 2000)
-  }
+  const [isPaused, setIsPaused] = useState(false)
+  const carouselRef = useRef(null)
 
   // Testimonial data
   const testimonials = [
@@ -157,29 +162,6 @@ export default function Home() {
     }
   ]
 
-  const portfolio = [
-    {
-      title: "Mr. Shridhar Residence",
-      category: "Residential",
-      image: "/Mr.Shridhar/living room.jpg"
-    },
-    {
-      title: "William John's Pizza",
-      category: "Commercial",
-      image: "/William john's pizza/elevation render 2.jpg"
-    },
-    {
-      title: "Mr. Rohan Velani Residence",
-      category: "Residential", 
-      image: "/Mr. Rohan Velani/daughter room 2.jpg"
-    },
-    {
-      title: "Mr. Ram Murat Project",
-      category: "Residential",
-      image: "/Mr. Ram Murat/updated view 2.jpg"
-    }
-  ]
-
   const processSteps = [
     {
       number: "01",
@@ -207,24 +189,23 @@ export default function Home() {
     }
   ]
 
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)
-  }
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-  }
-
   return (
     <div className="bg-main">
+      <SEO
+        path="/"
+        title="Architecture & Construction in Bengaluru"
+        description="Architecture, construction and renovation firm in Bengaluru. Buildtecture designs and builds durable, beautiful spaces — delivered on time, built to last."
+      />
       {/* Hero Section - Full Screen */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/hero-home.jpg" 
-            alt="Modern Architecture"
+          <SmartImage
+            src="/images/hero-home.jpg"
+            alt="Contemporary residence designed and built by Buildtecture in Bengaluru"
             className="w-full h-full object-cover"
+            sizes="100vw"
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
         </div>
@@ -333,91 +314,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── About Us Summary ───────────────────────────────────────────── */}
-      <section className="py-20 bg-main">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-            {/* Text */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-accent font-semibold text-sm uppercase tracking-widest mb-3">Who We Are</p>
-              <h2 className="text-4xl lg:text-5xl font-serif text-primary leading-tight mb-6">
-                Building the Future,<br />One Project at a Time
-              </h2>
-              <p className="text-secondary text-lg leading-relaxed mb-6">
-                For over 15 years, Buildtecture has been crafting spaces that inspire and endure. 
-                We bring together architecture, construction, and interior design under one roof — 
-                guided by a passion for quality and a commitment to your vision.
-              </p>
-
-              {/* 4 values in a 2×2 grid */}
-              <div className="grid grid-cols-2 gap-5 mb-8">
-                {[
-                  { icon: Target, title: 'Quality First', text: 'Only the finest materials and proven methods.' },
-                  { icon: Clock,  title: 'On Time',       text: 'Every project delivered on schedule.' },
-                  { icon: Users,  title: 'Client-First',  text: 'Your vision guides every decision we make.' },
-                  { icon: Award,  title: 'Sustainable',   text: 'Eco-conscious design at our core.' },
-                ].map(({ icon: Icon, title, text }, i) => (
-                  <motion.div
-                    key={title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex gap-3 items-start"
-                  >
-                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center mt-0.5">
-                      <Icon className="w-4 h-4 text-accent" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-primary text-sm">{title}</p>
-                      <p className="text-secondary text-xs leading-relaxed">{text}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <Link to="/about" className="btn-primary inline-flex items-center gap-2">
-                More About Us
-              </Link>
-            </motion.div>
-
-            {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-                <img
-                  src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                  alt="Buildtecture team at work"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {/* Floating stat badge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl px-6 py-4 flex items-center gap-4"
-              >
-                <div className="text-3xl font-bold text-accent">15+</div>
-                <div className="text-sm text-primary font-medium leading-tight">Years of<br/>Excellence</div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio Section */}
+      {/* Featured Projects Carousel Section */}
       <section className="py-16 bg-main">
         <div className="max-w-[1400px] mx-auto px-4">
           <motion.div
@@ -427,182 +324,140 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl lg:text-5xl font-serif text-primary mb-4">Portfolio</h2>
-            <p className="text-xl text-secondary">Our Recent Projects</p>
+            <h2 className="text-4xl lg:text-5xl font-serif text-primary mb-4">Featured Projects</h2>
+            <p className="text-xl text-secondary">Our Latest Work</p>
           </motion.div>
 
-          {/* Scrollable strip with arrow buttons */}
-          <div className="relative">
-            {/* Left arrow */}
-            <button
-              onClick={() => scrollPortfolio('left')}
-              aria-label="Scroll left"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 bg-white hover:bg-gray-50 text-primary shadow-lg rounded-full p-3 transition-all duration-150 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-accent"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-
-            {/* Right arrow */}
-            <button
-              onClick={() => scrollPortfolio('right')}
-              aria-label="Scroll right"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 bg-white hover:bg-gray-50 text-primary shadow-lg rounded-full p-3 transition-all duration-150 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-accent"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-
-            {/* Scrollable row — projects duplicated for seamless infinite loop */}
-            <div
-              ref={portfolioScrollRef}
-              className="portfolio-strip flex gap-6 overflow-x-hidden pb-3"
-              style={{
-                scrollbarWidth: 'none',
-                msOverflowStyle: 'none',
+          <div 
+            className="relative overflow-hidden"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <motion.div
+              ref={carouselRef}
+              className="flex gap-6"
+              animate={{
+                x: isPaused ? undefined : [0, -100 * featuredProjects.length]
               }}
-              onMouseEnter={() => { isPausedRef.current = true }}
-              onMouseLeave={() => {
-                if (portfolioScrollRef.current) posRef.current = portfolioScrollRef.current.scrollLeft
-                isPausedRef.current = false
+              transition={{
+                x: {
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  duration: 30,
+                  ease: "linear"
+                }
               }}
             >
-              <style>{`.portfolio-strip::-webkit-scrollbar { display: none; }`}</style>
-
-              {/* Render twice for seamless loop */}
-              {[...portfolioProjects, ...portfolioProjects].map((project, index) => (
-                <div
+              {[...featuredProjects, ...featuredProjects].map((project, index) => (
+                <Link
                   key={`${project.id}-${index}`}
-                  className="flex-shrink-0 w-[360px] sm:w-[420px]"
+                  to={`/projects/${project.slug}`}
+                  className="flex-shrink-0 w-[calc(100%-2rem)] sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.125rem)]"
                 >
-                  <Link to={`/projects/${project.slug}`} className="block group">
-                    <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
-                      <img
+                  <motion.div
+                    whileHover={{ y: -8 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <SmartImage
+                        as={motion.img}
                         src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
+                        alt={`${project.title} — ${project.category.toLowerCase()} project by Buildtecture`}
+                        className="w-full h-full object-cover"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.4 }}
                       />
-                      {/* Dark overlay on hover */}
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300" />
-
-                      {/* Category badge */}
-                      <span className="absolute top-4 left-4 bg-accent text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
+                    </div>
+                    <div className="p-5">
+                      <span className="inline-block bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium mb-3">
                         {project.category}
                       </span>
-
-                      {/* Title — slides up on hover */}
-                      <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent p-5">
-                        <p className="text-white font-semibold text-base leading-tight">{project.title}</p>
-                        <p className="text-white/80 text-sm mt-1">View Project →</p>
-                      </div>
+                      <h3 className="font-semibold text-primary text-base group-hover:text-accent transition-colors">
+                        {project.title}
+                      </h3>
                     </div>
-                  </Link>
-                </div>
+                  </motion.div>
+                </Link>
               ))}
-            </div>
+            </motion.div>
           </div>
-
-          {/* View all button */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-center mt-10"
-          >
-            <Link to="/projects" className="btn-primary inline-flex items-center gap-2">
-              View All Projects
-            </Link>
-          </motion.div>
         </div>
       </section>
 
-      {/* ── Our Process Summary ────────────────────────────────────────── */}
-      <section className="py-20 bg-alternate">
-        <div className="container-custom">
+      {/* Portfolio Section - Infinite Scroll Images Only */}
+      <section className="py-16 bg-alternate overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-4 mb-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-14"
+            className="text-center"
           >
-            <p className="text-accent font-semibold text-sm uppercase tracking-widest mb-3">How We Work</p>
-            <h2 className="text-4xl lg:text-5xl font-serif text-primary mb-4">Our Process</h2>
-            <p className="text-secondary text-lg max-w-2xl mx-auto">
-              A transparent, collaborative journey — from your first idea to the final handover.
-            </p>
+            <h2 className="text-4xl lg:text-5xl font-serif text-primary mb-4">Portfolio</h2>
+            <p className="text-xl text-secondary">Our Recent Projects</p>
           </motion.div>
+        </div>
 
-          {/* Steps */}
-          <div className="relative">
-            {/* Connecting line — desktop only */}
-            <div className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 bg-accent/20" />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                {
-                  number: '01',
-                  icon: ClipboardCheck,
-                  title: 'Consultation',
-                  text: 'We listen first. Understanding your vision, budget, and timeline before a single line is drawn.'
-                },
-                {
-                  number: '02',
-                  icon: Users,
-                  title: 'Planning & Design',
-                  text: 'Detailed drawings, 3D renders, and material specs — crafted to match exactly what you imagined.'
-                },
-                {
-                  number: '03',
-                  icon: Wrench,
-                  title: 'Execution',
-                  text: 'Skilled craftsmen, quality checks at every stage, and regular progress updates for you.'
-                },
-                {
-                  number: '04',
-                  icon: CheckCircle,
-                  title: 'Handover',
-                  text: 'A thorough final walkthrough, complete documentation, and ongoing post-project support.'
-                }
-              ].map((step, i) => (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: i * 0.12 }}
-                  viewport={{ once: true }}
-                  className="relative flex flex-col items-center text-center group"
-                >
-                  {/* Number circle */}
-                  <div className="relative w-20 h-20 rounded-full bg-white border-2 border-accent/30 group-hover:border-accent flex items-center justify-center shadow-md mb-5 transition-all duration-300">
-                    <step.icon className="w-8 h-8 text-accent" />
-                    <span className="absolute -top-2 -right-2 w-6 h-6 bg-accent text-white text-xs font-bold rounded-full flex items-center justify-center">
-                      {step.number}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold text-primary mb-2">{step.title}</h3>
-                  <p className="text-secondary text-sm leading-relaxed">{step.text}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
+        <div className="relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-center mt-12"
+            className="flex gap-6"
+            animate={{
+              x: [0, -100 * portfolioImages.length]
+            }}
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 40,
+                ease: "linear"
+              }
+            }}
           >
-            <Link to="/about" className="btn-primary inline-flex items-center gap-2">
-              Learn More About Us
-            </Link>
+            {[...portfolioImages, ...portfolioImages, ...portfolioImages].map((item, index) => (
+              <Link
+                key={index}
+                to={`/projects/${item.slug}`}
+                className="flex-shrink-0 w-80"
+              >
+                <motion.div
+                  whileHover={{ 
+                    y: -8,
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.2)"
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-xl overflow-hidden shadow-lg bg-white"
+                >
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <SmartImage
+                      as={motion.img}
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                      sizes="320px"
+                      whileHover={{ scale: 1.15 }}
+                      transition={{ duration: 0.4 }}
+                    />
+                  </div>
+                  <div className="p-5 text-center">
+                    <h3 className="text-lg font-semibold text-primary mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#666666]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              </Link>
+            ))}
           </motion.div>
         </div>
       </section>
 
       {/* Client Testimonials Section */}
-      <section className="py-16 bg-alternate">
+      <section className="py-16 bg-main">
         <div className="max-w-[1400px] mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -645,16 +500,39 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Our Process Section */}
+      <section className="section-spacing bg-alternate">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl lg:text-5xl font-serif text-primary mb-8">Our Process</h2>
+          </motion.div>
           
-          <div className="flex justify-center mt-8 space-x-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  index === currentTestimonial ? 'bg-accent' : 'bg-gray-300'
-                }`}
-              />
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            {processSteps.map((step, index) => (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                className="process-card-ref"
+              >
+                <div className="process-icon-ref mb-6">
+                  <step.icon className="w-10 h-10" />
+                </div>
+                <div className="text-5xl font-serif text-accent mb-4">{step.number}</div>
+                <h3 className="text-xl font-semibold text-primary mb-4">{step.title}</h3>
+                <p className="text-secondary leading-relaxed text-sm">{step.description}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -714,7 +592,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-4xl lg:text-5xl font-serif mb-8" style={{ color: '#D1CBC3' }}>
+            <h2 className="text-4xl lg:text-5xl font-serif mb-8">
               Let's Build Your Dream Project
             </h2>
             <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
@@ -758,27 +636,14 @@ export default function Home() {
       {/* Footer Section */}
       <footer className="section-spacing bg-main border-t border-custom">
         <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-12 mb-12">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
             {/* Company Column */}
             <div>
               <h3 className="text-2xl font-serif text-primary mb-6">Buildtecture</h3>
               <p className="text-secondary mb-6 leading-relaxed">
-                We create inspiring living spaces that stand the test of time, uniting functionality and aesthetics.
+                Buildtecture is an architecture and construction firm based in Bengaluru,
+                Karnataka, creating inspiring living spaces that stand the test of time.
               </p>
-              <div className="flex space-x-3">
-                <a href="#" className="p-2 bg-white rounded hover:bg-accent hover:text-white transition-colors">
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a href="#" className="p-2 bg-white rounded hover:bg-accent hover:text-white transition-colors">
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a href="#" className="p-2 bg-white rounded hover:bg-accent hover:text-white transition-colors">
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a href="#" className="p-2 bg-white rounded hover:bg-accent hover:text-white transition-colors">
-                  <Youtube className="w-5 h-5" />
-                </a>
-              </div>
             </div>
 
             {/* Quick Links Column */}
@@ -788,9 +653,23 @@ export default function Home() {
                 <Link to="/about" className="block text-secondary hover:text-accent transition-colors">About</Link>
                 <Link to="/services" className="block text-secondary hover:text-accent transition-colors">Services</Link>
                 <Link to="/projects" className="block text-secondary hover:text-accent transition-colors">Projects</Link>
-                <Link to="/packages/basic" className="block text-secondary hover:text-accent transition-colors">Packages</Link>
+                <Link to="/packages" className="block text-secondary hover:text-accent transition-colors">Packages</Link>
                 <Link to="/blog" className="block text-secondary hover:text-accent transition-colors">Blog</Link>
                 <Link to="/contact" className="block text-secondary hover:text-accent transition-colors">Contact</Link>
+                <Link to="/privacy" className="block text-secondary hover:text-accent transition-colors">Privacy Policy</Link>
+                <Link to="/terms" className="block text-secondary hover:text-accent transition-colors">Terms of Service</Link>
+              </div>
+            </div>
+
+            {/* Services Column */}
+            <div>
+              <h3 className="text-lg font-semibold text-primary mb-6">Our Services</h3>
+              <div className="space-y-3">
+                <Link to="/services/architectural-design" className="block text-secondary hover:text-accent transition-colors">Architectural Design</Link>
+                <Link to="/services/construction" className="block text-secondary hover:text-accent transition-colors">Construction</Link>
+                <Link to="/services/renovation" className="block text-secondary hover:text-accent transition-colors">Renovation</Link>
+                <Link to="/services/materials-supply" className="block text-secondary hover:text-accent transition-colors">Materials Supply</Link>
+                <Link to="/services" className="block text-secondary hover:text-accent transition-colors">All Services</Link>
               </div>
             </div>
 
@@ -800,20 +679,27 @@ export default function Home() {
               <div className="space-y-3">
                 <div className="flex items-start space-x-2">
                   <Phone className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
-                  <span className="text-secondary">+91 98765 43210</span>
+                  <a href="tel:+919606737378" className="text-secondary hover:text-accent transition-colors">
+                    +91 96067 37378
+                  </a>
                 </div>
                 <div className="flex items-start space-x-2">
                   <Mail className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
-                  <span className="text-secondary">info@buildtecture.in</span>
+                  <a href="mailto:info@buildtecture.in" className="text-secondary hover:text-accent transition-colors">
+                    info@buildtecture.in
+                  </a>
                 </div>
                 <div className="flex items-start space-x-2">
                   <MapPin className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
                   <span className="text-secondary leading-relaxed">
-                    123, Green Avenue<br />
-                    Bangalore, India
+                    Bengaluru, Karnataka, India
                   </span>
                 </div>
-                <div className="text-secondary text-sm">Mon - Sat: 9:00 AM - 6:00 PM</div>
+                {/* Hours must stay in sync with the openingHoursSpecification in index.html */}
+                <div className="text-secondary text-sm">
+                  Mon &ndash; Fri: 8:00 AM &ndash; 6:00 PM<br />
+                  Sat: 9:00 AM &ndash; 4:00 PM
+                </div>
               </div>
             </div>
           </div>

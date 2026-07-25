@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Calendar, User, ArrowRight } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
 
 const blogPosts = [
   {
@@ -11,7 +13,7 @@ const blogPosts = [
     author: 'David Thompson',
     date: '2024-01-15',
     category: 'Sustainability',
-    image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/stock/blog-sustainable-architecture.jpg',
     slug: 'sustainable-architecture-building-for-future',
     readTime: '5 min read'
   },
@@ -22,7 +24,7 @@ const blogPosts = [
     author: 'Emily Chen',
     date: '2024-01-10',
     category: 'Design',
-    image: 'https://images.unsplash.com/photo-1615971677499-5467cbab01c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/stock/blog-material-selection.jpg',
     slug: 'art-of-material-selection-modern-design',
     readTime: '7 min read'
   },
@@ -33,7 +35,7 @@ const blogPosts = [
     author: 'James Rodriguez',
     date: '2024-01-05',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/home-automation.jpg',
     slug: 'smart-home-integration-architectural-planning',
     readTime: '6 min read'
   },
@@ -44,7 +46,7 @@ const blogPosts = [
     author: 'Sarah Mitchell',
     date: '2023-12-28',
     category: 'Planning',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/stock/renovation-project.jpg',
     slug: 'renovation-vs-new-construction-right-choice',
     readTime: '8 min read'
   },
@@ -55,7 +57,7 @@ const blogPosts = [
     author: 'David Thompson',
     date: '2023-12-20',
     category: 'Design',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/stock/blog-natural-light.jpg',
     slug: 'maximizing-natural-light-urban-spaces',
     readTime: '4 min read'
   },
@@ -66,7 +68,7 @@ const blogPosts = [
     author: 'Emily Chen',
     date: '2023-12-15',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: '/images/stock/blog-construction-technology.jpg',
     slug: 'future-of-construction-emerging-technologies',
     readTime: '9 min read'
   }
@@ -82,6 +84,11 @@ export default function Blog() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path="/blog"
+        title="Architecture & Construction Blog"
+        description="Insights on architecture, construction, materials and design from the Buildtecture team in Bengaluru — practical guidance for building better spaces."
+      />
       {/* Hero Section */}
       <section className="section-padding text-white" style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }}>
         <div className="container-custom text-center">
@@ -90,7 +97,7 @@ export default function Blog() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: '#D8AE90' }}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Insights & Ideas
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
@@ -113,10 +120,12 @@ export default function Blog() {
             <h2 className="text-2xl font-bold text-brand-900 mb-8">Featured Article</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <img
+                <SmartImage
                   src={blogPosts[0].image}
                   alt={blogPosts[0].title}
                   className="w-full h-80 object-cover rounded-lg shadow-lg"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
                 />
               </div>
               <div>
@@ -192,10 +201,11 @@ export default function Blog() {
               >
                 <Link to={`/blog/${post.slug}`}>
                   <div className="relative overflow-hidden">
-                    <img
+                    <SmartImage
                       src={post.image}
                       alt={post.title}
                       className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     />
                     <div className="absolute top-4 left-4">
                       <span className="bg-brand-600 text-white px-3 py-1 rounded-full text-sm font-medium">

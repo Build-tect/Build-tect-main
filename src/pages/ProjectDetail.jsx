@@ -1,12 +1,15 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, MapPin, Calendar, Users, Download } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
+import JsonLd, { breadcrumbs, SITE_URL } from '../components/ui/JsonLd'
 
 const projectData = {
   'mr-shridhar-residence': {
     title: 'Mr. Shridhar Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     client: 'Mr. Shridhar',
     size: '3 BHK, 2,500 sq ft',
@@ -23,6 +26,7 @@ const projectData = {
       '/Mr.Shridhar/E2.jpg'
     ],
     overview: 'A beautifully designed 3 BHK residence that combines modern aesthetics with functional living spaces. The project features elegant interiors with carefully selected materials and finishes that create a warm and inviting atmosphere throughout the home.',
+    metaDescription: "3 BHK residence in Bengaluru — full interior design and execution by Buildtecture, with custom furniture, premium finishes and optimised space planning.",
     challenge: 'Creating a cohesive design that accommodates multiple generations while maintaining individual privacy and comfort. The challenge was to maximize space utilization while ensuring each room has its unique character.',
     solution: 'We designed distinct zones for different family members with thoughtful space planning. The master bedroom features luxurious finishes, while guest rooms and parents room offer comfort and privacy. The kitchen and living areas are designed for family gatherings with modern amenities.',
     results: [
@@ -35,7 +39,7 @@ const projectData = {
   'mr-ram-murat-residence': {
     title: 'Mr. Ram Murat Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     client: 'Mr. Ram Murat',
     size: '2 BHK, 1,800 sq ft',
@@ -45,6 +49,7 @@ const projectData = {
       '/Mr. Ram Murat/updated view 3.jpg'
     ],
     overview: 'A contemporary residential design featuring modern aesthetics and functional spaces. The project showcases clean lines, thoughtful material selection, and attention to detail in every aspect of the design.',
+    metaDescription: "Contemporary 2 BHK residence in Bengaluru — modern interiors, efficient space planning and quality finishes, delivered on schedule by Buildtecture.",
     challenge: 'Creating a modern living space that balances aesthetics with functionality while working within the existing structural constraints.',
     solution: 'We implemented a contemporary design approach with optimized layouts, modern finishes, and smart storage solutions that maximize the available space while maintaining an open and airy feel.',
     results: [
@@ -57,7 +62,7 @@ const projectData = {
   'mr-rohan-velani-residence': {
     title: 'Mr. Rohan Velani Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     client: 'Mr. Rohan Velani',
     size: '3 BHK, 2,200 sq ft',
@@ -67,6 +72,7 @@ const projectData = {
       '/Mr. Rohan Velani/DOC-20251103-WA0038.jpg'
     ],
     overview: 'A family-oriented residential project with special focus on creating personalized spaces for each family member. The design emphasizes comfort, functionality, and aesthetic appeal throughout the home.',
+    metaDescription: "Family home in Bengaluru with personalised rooms for every family member — custom furniture and cohesive interior design by Buildtecture.",
     challenge: 'Designing spaces that cater to different age groups and preferences while maintaining a cohesive design language throughout the residence.',
     solution: 'We created customized rooms with unique design elements for each family member, particularly focusing on creating a vibrant and functional space for the daughter\'s room while ensuring the overall design harmony.',
     results: [
@@ -79,7 +85,7 @@ const projectData = {
   'mr-shiva-residence': {
     title: 'Mr. Shiva Residence',
     category: 'Residential',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     client: 'Mr. Shiva',
     size: '2 BHK, 1,500 sq ft',
@@ -88,6 +94,7 @@ const projectData = {
       '/Mr.Shiva/L1 01.jpg'
     ],
     overview: 'A compact yet elegant residential design that maximizes space efficiency without compromising on style. The project demonstrates how thoughtful design can transform a modest space into a comfortable and beautiful home.',
+    metaDescription: "Compact 2 BHK residence in Bengaluru — smart space planning, multi-functional furniture and budget-conscious design execution by Buildtecture.",
     challenge: 'Optimizing a compact space to provide all necessary amenities while maintaining an open and spacious feel.',
     solution: 'We employed smart space planning techniques, multi-functional furniture, and strategic use of colors and lighting to create an illusion of spaciousness while ensuring all functional requirements are met.',
     results: [
@@ -100,7 +107,7 @@ const projectData = {
   'william-johns-pizza': {
     title: "William John's Pizza",
     category: 'Commercial',
-    location: 'Bangalore',
+    location: 'Bengaluru',
     year: '2024',
     client: "William John's Pizza",
     size: '2,000 sq ft',
@@ -109,6 +116,7 @@ const projectData = {
       "/William john's pizza/elevation render 2.jpg"
     ],
     overview: 'A modern commercial space designed for a pizza restaurant. The project features an eye-catching elevation design that attracts customers while maintaining functionality for restaurant operations.',
+    metaDescription: "Commercial restaurant project in Bengaluru — distinctive elevation design with a functional kitchen and dining layout, built by Buildtecture.",
     challenge: 'Creating an inviting and distinctive commercial facade that stands out in a competitive market while ensuring the design supports efficient restaurant operations.',
     solution: 'We designed a contemporary elevation with bold architectural elements, strategic lighting, and branding integration that creates strong street presence while optimizing the interior layout for kitchen and dining operations.',
     results: [
@@ -135,12 +143,40 @@ export default function ProjectDetail() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path={`/projects/${slug}`}
+        title={project.title}
+        description={project.metaDescription || `${project.category} project by Buildtecture in ${project.location}.`}
+        image={project.images?.[0]}
+        type="article"
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.overview,
+          url: `${SITE_URL}/projects/${slug}`,
+          image: project.images.map((img) => `${SITE_URL}${encodeURI(img)}`),
+          dateCreated: project.year,
+          locationCreated: { '@type': 'Place', name: project.location },
+          creator: { '@id': `${SITE_URL}/#organization` },
+        }}
+      />
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Projects', path: '/projects' },
+          { name: project.title },
+        ])}
+      />
       {/* Hero Gallery */}
       <section className="relative h-96 md:h-[500px] overflow-hidden">
-        <img
+        <SmartImage
           src={project.images[0]}
           alt={project.title}
           className="w-full h-full object-cover"
+          sizes="100vw"
+          priority
         />
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="absolute inset-0 flex items-end">
@@ -160,6 +196,11 @@ export default function ProjectDetail() {
             <h1 className="text-4xl md:text-5xl font-bold">
               {project.title}
             </h1>
+            <p className="mt-3 text-lg text-gray-200">
+              {project.category === 'Commercial' ? 'Commercial' : 'Residential'} architecture
+              and interior project in {project.location}, Karnataka — completed {project.year} by
+              Buildtecture.
+            </p>
           </div>
         </div>
       </section>
@@ -253,10 +294,11 @@ export default function ProjectDetail() {
                     key={index} 
                     className="rounded-lg overflow-hidden shadow-lg h-80 flex items-center justify-center bg-gray-100"
                   >
-                    <img
+                    <SmartImage
                       src={image}
                       alt={`${project.title} - Image ${index + 2}`}
                       className="max-w-full max-h-full object-contain"
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                     />
                   </div>
                 ))}

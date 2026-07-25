@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Fonts (Poppins, Playfair Display, Montserrat) are loaded via <link> in index.html
+   for faster, non-render-blocking delivery. */
 
 @tailwind base;
 @tailwind components;
@@ -8,7 +9,7 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
     font-family: 'Poppins', sans-serif;
     color: #232323;
@@ -16,12 +17,43 @@
     @apply antialiased;
     perspective: 1000px;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', serif;
     @apply font-semibold leading-tight;
+    text-wrap: balance;
   }
-  
+
+  /* Visible keyboard-focus indicator across all interactive elements.
+     Mouse clicks don't trigger :focus-visible, so this stays clean for pointer users. */
+  :focus-visible {
+    outline: 2px solid #B7875A;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* On-brand text selection */
+  ::selection {
+    background-color: rgba(183, 135, 90, 0.28);
+    color: #1a1a1a;
+  }
+
+  /* Respect users who ask for less motion: neutralize animations, transitions,
+     and smooth scrolling. framer-motion reveals still show their final state. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   .skip-link {
     @apply absolute -top-10 left-4 z-50 bg-brand-600 text-white px-4 py-2 rounded;
     @apply focus:top-4 transition-all duration-200;
@@ -386,14 +418,6 @@
     box-shadow: 0 0 20px rgba(217, 176, 140, 0.4);
   }
 
-  /* Text Gradient */
-  .text-gradient {
-    background: linear-gradient(135deg, #4B5563, #D9B08C);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
   /* Loading Animations */
   .loading-shimmer {
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
@@ -550,54 +574,5 @@
   .service-icon {
     width: 48px;
     height: 48px;
-  }
-}
-
-/* ── Floating WhatsApp Button ──────────────────────────────────────── */
-.whatsapp-float {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 9990;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: #25D366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  animation: wa-pulse 2.8s ease-in-out infinite;
-}
-
-.whatsapp-float svg {
-  width: 34px;
-  height: 34px;
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.12);
-  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0, 0, 0, 0.2);
-  animation: none;
-}
-
-/* Subtle breathing pulse so it draws the eye without being annoying */
-@keyframes wa-pulse {
-  0%, 100% { transform: scale(1);    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0,0,0,0.18); }
-  50%       { transform: scale(1.07); box-shadow: 0 6px 28px rgba(37, 211, 102, 0.60), 0 3px 10px rgba(0,0,0,0.20); }
-}
-
-@media (max-width: 640px) {
-  .whatsapp-float {
-    bottom: 20px;
-    right: 18px;
-    width: 52px;
-    height: 52px;
-  }
-
-  .whatsapp-float svg {
-    width: 28px;
-    height: 28px;
   }
 }

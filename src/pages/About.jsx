@@ -1,33 +1,37 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Award, Users, Clock, Target, Quote } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
 
 const team = [
   {
     name: 'David Thompson',
     role: 'Founder & Lead Architect',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: '/images/stock/team-portrait-1.jpg',
     bio: '20+ years of experience in sustainable architecture and urban planning.',
     quote: 'Great architecture has the power to transform lives and communities.'
   },
   {
     name: 'Sarah Mitchell',
     role: 'Construction Manager',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    // Source photo was removed upstream and 404'd; rendered as an initials
+    // avatar until a real photo is supplied.
+    image: null,
     bio: 'Expert in project management with a focus on quality and timely delivery.',
     quote: 'Excellence is in the details, and every detail matters in construction.'
   },
   {
     name: 'James Rodriguez',
     role: 'Senior Designer',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: '/images/stock/team-portrait-3.jpg',
     bio: 'Innovative designer specializing in modern residential and commercial spaces.',
     quote: 'Design is not just what it looks like, but how it works and feels.'
   },
   {
     name: 'Emily Chen',
     role: 'Materials Specialist',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+    image: '/images/stock/team-portrait-4.jpg',
     bio: 'Expert in sustainable materials and green building technologies.',
     quote: 'Sustainable materials today create the legacy buildings of tomorrow.'
   }
@@ -65,6 +69,11 @@ export default function About() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path="/about"
+        title="About Our Bengaluru Architecture Firm"
+        description="Meet Buildtecture — a Bengaluru architecture and construction firm. Our team, values and approach to delivering premium spaces on time, built to last."
+      />
       {/* Hero Section */}
       <section className="section-padding text-white" style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }} ref={heroRef}>
         <div className="container-custom">
@@ -74,7 +83,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: '#D8AE90' }}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Building the Future, One Project at a Time
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
@@ -115,10 +124,11 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="relative"
             >
-              <img
-                src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Buildtecture team at work"
+              <SmartImage
+                src="/images/architectural-layout.jpg"
+                alt="Architectural layout drawing for a Buildtecture project in Bengaluru"
                 className="rounded-lg shadow-xl"
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </motion.div>
           </div>
@@ -220,13 +230,27 @@ export default function About() {
                     transition={{ duration: 0.3 }}
                   >
                     <div className="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl">
-                      <motion.img
-                        src={member.image}
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                        whileHover={{ scale: 1.1 }}
-                        transition={{ duration: 0.7 }}
-                      />
+                      {member.image ? (
+                        <SmartImage
+                          as={motion.img}
+                          src={member.image}
+                          alt={`${member.name}, ${member.role} at Buildtecture`}
+                          className="w-full h-full object-cover"
+                          sizes="(min-width: 1024px) 50vw, 100vw"
+                          whileHover={{ scale: 1.1 }}
+                          transition={{ duration: 0.7 }}
+                        />
+                      ) : (
+                        <div
+                          className="w-full h-full flex items-center justify-center bg-brand-100"
+                          role="img"
+                          aria-label={`${member.name}, ${member.role} at Buildtecture`}
+                        >
+                          <span className="text-6xl font-serif text-brand-600">
+                            {member.name.split(' ').map((n) => n[0]).join('')}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     {/* Decorative element */}
                     <motion.div 

@@ -1,15 +1,19 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Calendar, User, Clock, Share2, Facebook, Twitter, Linkedin } from 'lucide-react'
+import SEO from '../components/ui/SEO'
+import SmartImage from '../components/ui/SmartImage'
+import JsonLd, { breadcrumbs, SITE_URL } from '../components/ui/JsonLd'
 
 const blogData = {
   'sustainable-architecture-building-for-future': {
     title: 'Sustainable Architecture: Building for the Future',
+    metaTitle: "Sustainable Architecture: Building Green",
     author: 'David Thompson',
     date: '2024-01-15',
     readTime: '5 min read',
     category: 'Sustainability',
-    image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/blog-sustainable-architecture.jpg',
     content: `
       <p>Sustainable architecture has evolved from a niche concept to a fundamental approach in modern construction. As we face increasing environmental challenges, architects and builders are reimagining how we design and construct buildings to minimize their environmental impact while maximizing efficiency and livability.</p>
 
@@ -55,11 +59,12 @@ const blogData = {
   },
   'art-of-material-selection-modern-design': {
     title: 'The Art of Material Selection in Modern Design',
+    metaTitle: "The Art of Material Selection",
     author: 'Emily Chen',
     date: '2024-01-10',
     readTime: '7 min read',
     category: 'Design',
-    image: 'https://images.unsplash.com/photo-1615971677499-5467cbab01c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/blog-material-selection.jpg',
     content: `
       <p>Material selection is one of the most critical decisions in architectural design, influencing not only the aesthetic appeal but also the functionality, sustainability, and longevity of a building. The right materials can transform a good design into an extraordinary one.</p>
 
@@ -89,11 +94,12 @@ const blogData = {
   },
   'smart-home-integration-architectural-planning': {
     title: 'Smart Home Integration in Architectural Planning',
+    metaTitle: "Smart Home Integration in Design",
     author: 'James Rodriguez',
     date: '2024-01-05',
     readTime: '6 min read',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/home-automation.jpg',
     content: `
       <p>The integration of smart home technology into architectural design is no longer a luxury—it's becoming an expectation. Modern homes must be designed from the ground up to accommodate current and future technological needs.</p>
 
@@ -114,11 +120,12 @@ const blogData = {
   },
   'renovation-vs-new-construction-right-choice': {
     title: 'Renovation vs. New Construction: Making the Right Choice',
+    metaTitle: "Renovation vs. New Construction",
     author: 'Sarah Mitchell',
     date: '2023-12-28',
     readTime: '8 min read',
     category: 'Planning',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/renovation-project.jpg',
     content: `
       <p>Deciding between renovation and new construction is one of the most significant choices property owners face. Each approach has distinct advantages and challenges that must be carefully evaluated based on specific circumstances and goals.</p>
 
@@ -146,7 +153,7 @@ const blogData = {
     date: '2023-12-20',
     readTime: '4 min read',
     category: 'Design',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/blog-natural-light.jpg',
     content: `
       <p>Natural light is one of the most valuable resources in urban architecture, yet it's often the most challenging to capture. Dense urban environments present unique obstacles that require creative design solutions.</p>
 
@@ -167,11 +174,12 @@ const blogData = {
   },
   'future-of-construction-emerging-technologies': {
     title: 'The Future of Construction: Emerging Technologies',
+    metaTitle: "The Future of Construction Tech",
     author: 'Emily Chen',
     date: '2023-12-15',
     readTime: '9 min read',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/blog-construction-technology.jpg',
     content: `
       <p>The construction industry is experiencing a technological revolution that promises to transform how we design, build, and maintain structures. These emerging technologies are making construction faster, safer, and more sustainable.</p>
 
@@ -210,12 +218,41 @@ export default function BlogPost() {
 
   return (
     <div className="pt-20">
+      <SEO
+        path={`/blog/${slug}`}
+        title={post.metaTitle || post.title}
+        description={post.excerpt || `${post.title} — insights on ${post.category} from the Buildtecture team.`}
+        image={post.image}
+        type="article"
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          image: `${SITE_URL}${encodeURI(post.image)}`,
+          datePublished: post.date,
+          dateModified: post.date,
+          articleSection: post.category,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/blog/${slug}`,
+          },
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        }}
+      />
+      <JsonLd
+        data={breadcrumbs([{ name: 'Blog', path: '/blog' }, { name: post.title }])}
+      />
       {/* Hero Section */}
       <section className="relative h-96 overflow-hidden">
-        <img
+        <SmartImage
           src={post.image}
           alt={post.title}
           className="w-full h-full object-cover"
+          sizes="100vw"
+          priority
         />
         <div className="absolute inset-0 bg-black/50"></div>
         <div className="absolute inset-0 flex items-end">
@@ -324,10 +361,11 @@ export default function BlogPost() {
               className="bg-white rounded-lg p-8 shadow-sm"
             >
               <div className="flex items-start space-x-6">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                <SmartImage
+                  src="/images/stock/team-portrait-1.jpg"
                   alt={post.author}
                   className="w-20 h-20 rounded-full object-cover"
+                  sizes="80px"
                 />
                 <div>
                   <h3 className="text-xl font-semibold text-brand-900 mb-2">
@@ -367,10 +405,11 @@ export default function BlogPost() {
                   className="group"
                 >
                   <div className="bg-gray-50 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-                    <img
-                      src="https://images.unsplash.com/photo-1615971677499-5467cbab01c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                    <SmartImage
+                      src="/images/stock/blog-material-selection.jpg"
                       alt="Material Selection"
                       className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="(min-width: 640px) 50vw, 100vw"
                     />
                     <div className="p-6">
                       <h3 className="font-semibold text-brand-900 mb-2 group-hover:text-brand-600 transition-colors">
@@ -388,10 +427,11 @@ export default function BlogPost() {
                   className="group"
                 >
                   <div className="bg-gray-50 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-                    <img
-                      src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                    <SmartImage
+                      src="/images/stock/blog-natural-light.jpg"
                       alt="Natural Light"
                       className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="(min-width: 640px) 50vw, 100vw"
                     />
                     <div className="p-6">
                       <h3 className="font-semibold text-brand-900 mb-2 group-hover:text-brand-600 transition-colors">
