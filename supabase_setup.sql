@@ -126,3 +126,56 @@ where not exists (select 1 from public.team_members);
 
 -- Storage bucket for team photos (create manually in Supabase Storage as public bucket):
 -- Bucket name: team-images
+
+-- ============================================================
+-- STORAGE BUCKET POLICIES
+-- Run this if you get "row-level security policy" errors on upload
+-- ============================================================
+
+-- Ensure buckets exist and are public
+insert into storage.buckets (id, name, public)
+values
+  ('project-images', 'project-images', true),
+  ('project-pdfs',   'project-pdfs',   true),
+  ('blog-images',    'blog-images',     true),
+  ('team-images',    'team-images',     true)
+on conflict (id) do update set public = true;
+
+-- Upload policies (anon + authenticated)
+create policy if not exists "Allow uploads project-images" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'project-images');
+
+create policy if not exists "Allow uploads project-pdfs" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'project-pdfs');
+
+create policy if not exists "Allow uploads blog-images" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'blog-images');
+
+create policy if not exists "Allow uploads team-images" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'team-images');
+
+-- Read policies
+create policy if not exists "Allow public read project-images" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'project-images');
+
+create policy if not exists "Allow public read project-pdfs" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'project-pdfs');
+
+create policy if not exists "Allow public read blog-images" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'blog-images');
+
+create policy if not exists "Allow public read team-images" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'team-images');
+
+-- Delete policies
+create policy if not exists "Allow delete project-images" on storage.objects
+  for delete to anon, authenticated using (bucket_id = 'project-images');
+
+create policy if not exists "Allow delete project-pdfs" on storage.objects
+  for delete to anon, authenticated using (bucket_id = 'project-pdfs');
+
+create policy if not exists "Allow delete blog-images" on storage.objects
+  for delete to anon, authenticated using (bucket_id = 'blog-images');
+
+create policy if not exists "Allow delete team-images" on storage.objects
+  for delete to anon, authenticated using (bucket_id = 'team-images');
