@@ -1,8 +1,11 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CheckCircle, ArrowRight } from 'lucide-react'
+import { fetchPackages } from '../lib/packagesService'
 
-const packages = [
+// Fallback packages data in case database is unavailable
+const fallbackPackages = [
   {
     id: 'basic',
     name: 'Basic',
@@ -11,7 +14,7 @@ const packages = [
     color: 'from-slate-700 to-slate-900',
     accent: 'bg-slate-600',
     border: 'border-slate-200 hover:border-slate-400',
-    highlights: [
+    feature_highlights: [
       'Architectural Layout (2D)',
       'Basic Elevation',
       'Structural Design',
@@ -28,7 +31,7 @@ const packages = [
     accent: 'bg-amber-700',
     border: 'border-amber-200 hover:border-amber-400',
     badge: 'Most Popular',
-    highlights: [
+    feature_highlights: [
       '3D Elevation & Interior Views',
       'Electrical & Plumbing Drawings',
       'Premium Material Selection',
@@ -44,7 +47,7 @@ const packages = [
     color: 'from-zinc-800 to-black',
     accent: 'bg-zinc-700',
     border: 'border-zinc-200 hover:border-zinc-500',
-    highlights: [
+    feature_highlights: [
       'Full 3D Walkthrough & Renders',
       'Landscape & Home Automation',
       'Premium Imported Materials',
@@ -54,7 +57,62 @@ const packages = [
   }
 ]
 
+// Determine styling based on package name
+function getPackageStyle(name) {
+  const lowerName = name.toLowerCase()
+  if (lowerName.includes('basic')) {
+    return {
+      color: 'from-slate-700 to-slate-900',
+      accent: 'bg-slate-600',
+      border: 'border-slate-200 hover:border-slate-400'
+    }
+  } else if (lowerName.includes('classic')) {
+    return {
+      color: 'from-amber-700 to-amber-900',
+      accent: 'bg-amber-700',
+      border: 'border-amber-200 hover:border-amber-400'
+    }
+  } else if (lowerName.includes('premium')) {
+    return {
+      color: 'from-zinc-800 to-black',
+      accent: 'bg-zinc-700',
+      border: 'border-zinc-200 hover:border-zinc-500'
+    }
+  }
+  // Default style
+  return {
+    color: 'from-gray-700 to-gray-900',
+    accent: 'bg-gray-600',
+    border: 'border-gray-200 hover:border-gray-400'
+  }
+}
+
 export default function Packages() {
+  const [packages, setPackages] = useState(fallbackPackages)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const loadPackages = async () => {
+      try {
+        const data = await fetchPackages()
+        if (data && data.length > 0) {
+          // Merge database data with styling
+          const enrichedData = data.map(pkg => ({
+            ...pkg,
+            ...getPackageStyle(pkg.name)
+          }))
+          setPackages(enrichedData)
+        }
+      } catch (error) {
+        console.error('Failed to load packages:', error)
+        // Keep fallback data on error
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadPackages()
+  }, [])
+
   return (
     <div className="pt-20 min-h-screen bg-gray-50">
       {/* Hero */}
@@ -110,7 +168,7 @@ export default function Packages() {
                 {/* Highlights */}
                 <div className="p-6 flex-1 flex flex-col">
                   <ul className="space-y-3 flex-1">
-                    {pkg.highlights.map((item, i) => (
+                    {(pkg.feature_highlights || []).map((item, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
                         <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
                         {item}
