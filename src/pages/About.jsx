@@ -1,8 +1,11 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Award, Users, Clock, Target, Quote } from 'lucide-react'
+import { fetchTeamMembers } from '../lib/teamService'
 
-const team = [
+// Fallback team data in case database is unavailable
+const fallbackTeam = [
   {
     name: 'David Thompson',
     role: 'Founder & Lead Architect',
@@ -33,8 +36,6 @@ const team = [
   }
 ]
 
-
-
 const values = [
   {
     icon: Target,
@@ -59,9 +60,28 @@ const values = [
 ]
 
 export default function About() {
+  const [team, setTeam] = useState(fallbackTeam)
+  const [loading, setLoading] = useState(true)
   const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [teamRef, teamInView] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [valuesRef, valuesInView] = useInView({ triggerOnce: true, threshold: 0.1 })
+
+  useEffect(() => {
+    const loadTeam = async () => {
+      try {
+        const data = await fetchTeamMembers()
+        if (data && data.length > 0) {
+          setTeam(data)
+        }
+      } catch (error) {
+        console.error('Failed to load team members:', error)
+        // Keep fallback data on error
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadTeam()
+  }, [])
 
   return (
     <div className="pt-20">
@@ -204,7 +224,7 @@ export default function About() {
           <div className="space-y-24">
             {team.map((member, index) => (
               <motion.div
-                key={member.name}
+                key={member.id || member.name}
                 initial={{ opacity: 0, y: 50 }}
                 animate={teamInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -256,12 +276,14 @@ export default function About() {
                   </div>
 
                   {/* Quote */}
-                  <div className="relative">
-                    <Quote className="w-12 h-12 text-accent mb-6 opacity-50" />
-                    <blockquote className="text-xl md:text-2xl text-brand-900 font-medium leading-relaxed mb-8 italic">
-                      "{member.quote}"
-                    </blockquote>
-                  </div>
+                  {member.quote && (
+                    <div className="relative">
+                      <Quote className="w-12 h-12 text-accent mb-6 opacity-50" />
+                      <blockquote className="text-xl md:text-2xl text-brand-900 font-medium leading-relaxed mb-8 italic">
+                        "{member.quote}"
+                      </blockquote>
+                    </div>
+                  )}
 
                   {/* Bio */}
                   <p className="text-lg text-muted leading-relaxed">
