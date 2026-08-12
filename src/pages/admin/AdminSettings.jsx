@@ -138,7 +138,7 @@ export default function AdminSettings() {
         <div style={{ background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 12, padding: '16px 20px' }}>
           <p style={{ color: '#10B981', fontSize: 13, fontWeight: 600, margin: '0 0 6px' }}>✓ Connected to Supabase</p>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12, lineHeight: 1.7, margin: 0 }}>
-            Projects, Blog and Packages are fully synced with <strong style={{ color: 'rgba(255,255,255,0.6)' }}>Supabase</strong>. Contact info and social links can be persisted by adding a <code style={{ color: '#B7875A' }}>site_settings</code> table — see <code style={{ color: '#B7875A' }}>supabase_setup.sql</code>.
+            Projects and Packages are fully synced with <strong style={{ color: 'rgba(255,255,255,0.6)' }}>Supabase</strong>. Contact info and social links can be persisted by adding a <code style={{ color: '#B7875A' }}>site_settings</code> table — see <code style={{ color: '#B7875A' }}>supabase_setup.sql</code>.
           </p>
         </div>
       </div>

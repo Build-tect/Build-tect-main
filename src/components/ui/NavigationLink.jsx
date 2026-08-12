@@ -33,7 +33,6 @@ export default function NavigationLink({
       '/services': 'Loading services...',
       '/projects': 'Loading projects...',
       '/materials': 'Loading materials...',
-      '/blog': 'Loading insights...',
       '/contact': 'Loading contact...'
     }
     

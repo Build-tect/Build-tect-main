@@ -15,7 +15,6 @@ A professional React website for Buildtecture, a construction & architecture fir
   - Project portfolio with case studies
   - Quote management system
   - Contact form with file upload
-  - Blog with rich content
 
 ## 🛠 Tech Stack
 
@@ -134,7 +133,6 @@ config files:
 - **Services**: Update `src/pages/Services.jsx` and `src/pages/ServiceDetail.jsx`
 - **Projects**: Modify `src/pages/Projects.jsx` and `src/pages/ProjectDetail.jsx`
 - **Materials**: Edit `src/pages/Materials.jsx` and `src/pages/MaterialDetail.jsx`
-- **Blog**: Update `src/pages/Blog.jsx` and `src/pages/BlogPost.jsx`
 
 ### Styling Changes
 - Global styles: `src/index.css`

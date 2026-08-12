@@ -17,7 +17,6 @@ const navigation = {
     { name: 'Materials Supply', href: '/services/materials-supply' },
   ],
   resources: [
-    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
     { name: 'Privacy Policy', href: '/privacy' },
     { name: 'Terms of Service', href: '/terms' },

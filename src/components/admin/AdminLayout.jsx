@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  LayoutDashboard, FolderOpen, Package, BookOpen,
+  LayoutDashboard, FolderOpen, Package,
   Info, Settings, LogOut, Menu, X, ChevronRight,
   Eye, Bell, User
 } from 'lucide-react'
@@ -12,7 +12,6 @@ const navItems = [
   { label: 'Dashboard',  icon: LayoutDashboard, path: '/admin/dashboard' },
   { label: 'Projects',   icon: FolderOpen,      path: '/admin/projects' },
   { label: 'Packages',   icon: Package,         path: '/admin/packages' },
-  { label: 'Blog',       icon: BookOpen,        path: '/admin/blog' },
   { label: 'About',      icon: Info,            path: '/admin/about' },
   { label: 'Settings',   icon: Settings,        path: '/admin/settings' },
 ]

@@ -20,8 +20,7 @@ import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import Package from './pages/Package'
 import Packages from './pages/Packages'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
+
 import Contact from './pages/Contact'
 
 // Admin pages
@@ -29,7 +28,6 @@ import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminProjects from './pages/admin/AdminProjects'
 import AdminPackages from './pages/admin/AdminPackages'
-import AdminBlog from './pages/admin/AdminBlog'
 import AdminAbout from './pages/admin/AdminAbout'
 import AdminSettings from './pages/admin/AdminSettings'
 
@@ -47,7 +45,6 @@ function AppContent() {
         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
         <Route path="/admin/projects" element={<ProtectedRoute><AdminProjects /></ProtectedRoute>} />
         <Route path="/admin/packages" element={<ProtectedRoute><AdminPackages /></ProtectedRoute>} />
-        <Route path="/admin/blog" element={<ProtectedRoute><AdminBlog /></ProtectedRoute>} />
         <Route path="/admin/about" element={<ProtectedRoute><AdminAbout /></ProtectedRoute>} />
         <Route path="/admin/settings" element={<ProtectedRoute><AdminSettings /></ProtectedRoute>} />
       </Routes>
@@ -74,8 +71,6 @@ function AppContent() {
           <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/packages/:packageType" element={<Package />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>

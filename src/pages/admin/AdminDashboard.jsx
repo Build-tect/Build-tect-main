@@ -1,33 +1,29 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FolderOpen, Package, BookOpen, Users, ArrowRight, Edit3 } from 'lucide-react'
+import { FolderOpen, Package, Users, ArrowRight } from 'lucide-react'
 import AdminLayout from '../../components/admin/AdminLayout'
 import { fetchProjects } from '../../lib/projectsService'
-import { fetchBlogs } from '../../lib/blogsService'
 import { fetchPackages } from '../../lib/packagesService'
 import { supabase } from '../../lib/supabase'
 
 const quickActions = [
   { label: 'Add New Project', icon: FolderOpen, path: '/admin/projects', color: '#4F46E5' },
-  { label: 'Add Blog Post',   icon: Edit3,      path: '/admin/blog',     color: '#10B981' },
   { label: 'Edit Team',       icon: Users,      path: '/admin/about',    color: '#EC4899' },
   { label: 'Update Packages', icon: Package,    path: '/admin/packages', color: '#B7875A' },
 ]
 
 export default function AdminDashboard() {
-  const [counts, setCounts] = useState({ projects: '…', packages: '…', blogs: '…', team: '…' })
+  const [counts, setCounts] = useState({ projects: '…', packages: '…', team: '…' })
 
   useEffect(() => {
     Promise.allSettled([
       fetchProjects(),
-      fetchBlogs(),
       fetchPackages(),
       supabase.from('team_members').select('id'),
-    ]).then(([proj, blog, pkg, team]) => {
+    ]).then(([proj, pkg, team]) => {
       setCounts({
         projects: proj.status === 'fulfilled' ? proj.value.length : '?',
-        blogs:    blog.status === 'fulfilled' ? blog.value.length : '?',
         packages: pkg.status  === 'fulfilled' ? pkg.value.length  : '?',
         team:     team.status === 'fulfilled' ? (team.value.data || []).length : '?',
       })
@@ -37,7 +33,6 @@ export default function AdminDashboard() {
   const cards = [
     { title: 'Projects', desc: 'Edit project details, images, client info, overview, challenge, solution, results & PDF.', icon: FolderOpen, color: '#4F46E5', bg: 'rgba(79,70,229,0.12)', border: 'rgba(79,70,229,0.3)', path: '/admin/projects', count: `${counts.projects} Projects` },
     { title: 'Packages', desc: 'Edit Basic, Classic & Premium package prices, highlights, designs and materials.',         icon: Package,    color: '#B7875A', bg: 'rgba(183,135,90,0.12)', border: 'rgba(183,135,90,0.3)', path: '/admin/packages', count: `${counts.packages} Packages` },
-    { title: 'Blog',     desc: 'Add, edit or remove blog posts — title, author, date, category, excerpt and image.',       icon: BookOpen,   color: '#10B981', bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.3)', path: '/admin/blog',     count: `${counts.blogs} Posts` },
     { title: 'About',    desc: 'Update team member names, roles, images, bios and company values.',                         icon: Users,      color: '#EC4899', bg: 'rgba(236,72,153,0.12)', border: 'rgba(236,72,153,0.3)', path: '/admin/about',    count: `${counts.team} Members` },
   ]
 
