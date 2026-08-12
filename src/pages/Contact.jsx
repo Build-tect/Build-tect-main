@@ -351,9 +351,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-brand-900 mb-1">Office Hours</h3>
                     <div className="text-muted space-y-1">
-                      <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
-                      <p>Saturday: 9:00 AM - 4:00 PM</p>
-                      <p>Sunday: Closed</p>
+                      <p>Monday – Saturday: 10:00 AM – 6:00 PM</p>
                     </div>
                   </div>
                 </div>

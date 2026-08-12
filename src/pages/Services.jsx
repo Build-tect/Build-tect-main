@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Compass, Hammer, Wrench, Package, ArrowRight } from 'lucide-react'
+import { Compass, Hammer, Wrench, Package, Eye, ArrowRight } from 'lucide-react'
 
 const services = [
   {
@@ -34,7 +34,15 @@ const services = [
     slug: 'materials-supply',
     description: 'Premium building materials sourced from trusted suppliers for lasting quality and durability.',
     features: ['Quality Sourcing', 'Competitive Pricing', 'Delivery Services', 'Technical Support'],
-    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    image: '/images/materials-supply.jpg'
+  },
+  {
+    icon: Eye,
+    title: 'VR Visualization',
+    slug: 'vr-visualization',
+    description: 'We provide immersive VR visualization to help you experience your future space before it\'s built. Walk through your project in realistic 3D environments and make confident design decisions.',
+    features: ['Immersive VR Experience', 'Realistic 3D Environments', 'Interactive Walkthroughs', 'Design Decision Support'],
+    image: '/images/vr-visualization.jpg'
   }
 ]
 
