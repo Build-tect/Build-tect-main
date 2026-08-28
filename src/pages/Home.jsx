@@ -329,6 +329,7 @@ export default function Home() {
       {/* ── About Us Summary ───────────────────────────────────────────── */}
       <section className="py-20 bg-main">
         <div className="container-custom">
+<<<<<<< HEAD
           <div className="max-w-4xl mx-auto">
             {/* Text Content - Full Width */}
             <motion.div
@@ -343,13 +344,32 @@ export default function Home() {
                 Building the Future,<br />One Project at a Time
               </h2>
               <p className="text-secondary text-xl leading-relaxed mb-10 max-w-3xl mx-auto">
+=======
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            {/* Text */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+            >
+              <p className="text-accent font-semibold text-sm uppercase tracking-widest mb-3">Who We Are</p>
+              <h2 className="text-4xl lg:text-5xl font-serif text-primary leading-tight mb-6">
+                Building the Future,<br />One Project at a Time
+              </h2>
+              <p className="text-secondary text-lg leading-relaxed mb-6">
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
                 For over 15 years, Buildtecture has been crafting spaces that inspire and endure. 
                 We bring together architecture, construction, and interior design under one roof — 
                 guided by a passion for quality and a commitment to your vision.
               </p>
 
               {/* 4 values in a 2×2 grid */}
+<<<<<<< HEAD
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10 max-w-2xl mx-auto">
+=======
+              <div className="grid grid-cols-2 gap-5 mb-8">
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
                 {[
                   { icon: Target, title: 'Quality First', text: 'Only the finest materials and proven methods.' },
                   { icon: Clock,  title: 'On Time',       text: 'Every project delivered on schedule.' },
@@ -362,6 +382,7 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: i * 0.1 }}
                     viewport={{ once: true }}
+<<<<<<< HEAD
                     className="flex gap-4 items-start text-left"
                   >
                     <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mt-1">
@@ -370,6 +391,16 @@ export default function Home() {
                     <div>
                       <p className="font-bold text-primary text-lg mb-1">{title}</p>
                       <p className="text-secondary leading-relaxed">{text}</p>
+=======
+                    className="flex gap-3 items-start"
+                  >
+                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center mt-0.5">
+                      <Icon className="w-4 h-4 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-primary text-sm">{title}</p>
+                      <p className="text-secondary text-xs leading-relaxed">{text}</p>
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
                     </div>
                   </motion.div>
                 ))}
@@ -379,6 +410,37 @@ export default function Home() {
                 More About Us
               </Link>
             </motion.div>
+<<<<<<< HEAD
+=======
+
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Buildtecture team at work"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Floating stat badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                viewport={{ once: true }}
+                className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl px-6 py-4 flex items-center gap-4"
+              >
+                <div className="text-3xl font-bold text-accent">15+</div>
+                <div className="text-sm text-primary font-medium leading-tight">Years of<br/>Excellence</div>
+              </motion.div>
+            </motion.div>
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
           </div>
         </div>
       </section>
@@ -439,7 +501,11 @@ export default function Home() {
                   key={`${project.id}-${index}`}
                   className="flex-shrink-0 w-[360px] sm:w-[420px]"
                 >
+<<<<<<< HEAD
                   <div className="block group cursor-default">
+=======
+                  <Link to={`/projects/${project.slug}`} className="block group">
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
                     <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
                       <img
                         src={project.image}
@@ -448,13 +514,18 @@ export default function Home() {
                         loading="lazy"
                       />
                       {/* Dark overlay on hover */}
+<<<<<<< HEAD
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
+=======
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300" />
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
 
                       {/* Category badge */}
                       <span className="absolute top-4 left-4 bg-accent text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
                         {project.category}
                       </span>
 
+<<<<<<< HEAD
                       {/* Title overlay */}
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-5">
                         <p className="text-white font-semibold text-base leading-tight">{project.title}</p>
@@ -462,6 +533,15 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
+=======
+                      {/* Title — slides up on hover */}
+                      <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent p-5">
+                        <p className="text-white font-semibold text-base leading-tight">{project.title}</p>
+                        <p className="text-white/80 text-sm mt-1">View Project →</p>
+                      </div>
+                    </div>
+                  </Link>
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
                 </div>
               ))}
             </div>
@@ -636,7 +716,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
+<<<<<<< HEAD
               <div className="stat-number mb-2">100+</div>
+=======
+              <div className="stat-number mb-2">500+</div>
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
               <div className="text-secondary">Projects Completed</div>
             </motion.div>
             <motion.div
@@ -645,7 +729,11 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
             >
+<<<<<<< HEAD
               <div className="stat-number mb-2">10+</div>
+=======
+              <div className="stat-number mb-2">15+</div>
+>>>>>>> 79422882835055b72b2c8c78f1d15d88a5c57b7c
               <div className="text-secondary">Years Experience</div>
             </motion.div>
             <motion.div
