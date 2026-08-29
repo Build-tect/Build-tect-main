@@ -30,7 +30,7 @@ export async function fetchProjects() {
     .select('*')
     .order('created_at', { ascending: false })
   if (error) throw new Error(error.message)
-  return data
+  return data || []
 }
 
 /** Insert a new project row */

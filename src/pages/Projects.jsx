@@ -28,10 +28,18 @@ export default function Projects() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
 
   useEffect(() => {
+    let cancelled = false
     fetchProjects()
-      .then(data => setProjects(data && data.length ? data : fallbackProjects))
-      .catch(() => setProjects(fallbackProjects))
-      .finally(() => setLoading(false))
+      .then(data => {
+        if (!cancelled) setProjects(data && data.length > 0 ? data : fallbackProjects)
+      })
+      .catch(() => {
+        if (!cancelled) setProjects(fallbackProjects)
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => { cancelled = true }
   }, [])
 
   const filteredProjects = projects.filter(p =>

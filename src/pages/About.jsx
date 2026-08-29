@@ -4,36 +4,26 @@ import { useInView } from 'react-intersection-observer'
 import { Award, Users, Clock, Target, Quote } from 'lucide-react'
 import { fetchTeamMembers } from '../lib/teamService'
 
-// Fallback team data in case database is unavailable
+// Fallback team data — update via Admin → About when database is connected
 const fallbackTeam = [
   {
-    name: 'David Thompson',
-    role: 'Founder & Lead Architect',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    bio: '20+ years of experience in sustainable architecture and urban planning.',
-    quote: 'Great architecture has the power to transform lives and communities.'
+    id: 'fallback-1',
+    name: 'Founder & Principal Architect',
+    role: 'Founder & Principal Architect',
+    image: '/images/interior-design.jpg',
+    bio: 'With years of expertise in residential and commercial design, our founder leads every project with a passion for precision, aesthetics, and client satisfaction.',
+    quote: 'Great architecture has the power to transform lives and communities.',
+    display_order: 1,
   },
   {
-    name: 'Sarah Mitchell',
-    role: 'Construction Manager',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    bio: 'Expert in project management with a focus on quality and timely delivery.',
-    quote: 'Excellence is in the details, and every detail matters in construction.'
+    id: 'fallback-2',
+    name: 'Lead Interior Designer',
+    role: 'Lead Interior Designer',
+    image: '/images/interior-design.jpg',
+    bio: 'Specialising in creating bespoke interiors that blend functionality with timeless style, our lead designer ensures every space tells a unique story.',
+    quote: 'Design is not just what it looks like — it is how it works and feels.',
+    display_order: 2,
   },
-  {
-    name: 'James Rodriguez',
-    role: 'Senior Designer',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    bio: 'Innovative designer specializing in modern residential and commercial spaces.',
-    quote: 'Design is not just what it looks like, but how it works and feels.'
-  },
-  {
-    name: 'Emily Chen',
-    role: 'Materials Specialist',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-    bio: 'Expert in sustainable materials and green building technologies.',
-    quote: 'Sustainable materials today create the legacy buildings of tomorrow.'
-  }
 ]
 
 const values = [
@@ -108,40 +98,26 @@ export default function About() {
       {/* Mission & Story */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={heroInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-brand-900 mb-6">
-                Our Mission
-              </h2>
-              <p className="text-lg text-muted leading-relaxed mb-6">
-                To create exceptional architectural experiences that enhance communities, 
-                respect the environment, and exceed client expectations through innovative 
-                design, quality construction, and sustainable practices.
-              </p>
-              <p className="text-lg text-muted leading-relaxed">
-                We believe that great architecture has the power to transform lives and 
-                communities. Every project we undertake is an opportunity to create something 
-                meaningful that will serve generations to come.
-              </p>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={heroInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Buildtecture team at work"
-                className="rounded-lg shadow-xl"
-              />
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-900 mb-6">
+              Our Mission
+            </h2>
+            <p className="text-lg text-muted leading-relaxed mb-6">
+              To create exceptional architectural experiences that enhance communities, 
+              respect the environment, and exceed client expectations through innovative 
+              design, quality construction, and sustainable practices.
+            </p>
+            <p className="text-lg text-muted leading-relaxed">
+              We believe that great architecture has the power to transform lives and 
+              communities. Every project we undertake is an opportunity to create something 
+              meaningful that will serve generations to come.
+            </p>
+          </motion.div>
         </div>
       </section>
 

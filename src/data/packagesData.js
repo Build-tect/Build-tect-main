@@ -1,394 +1,274 @@
-// Package data with designs and materials
+// Package comparison table data — all specs from client reference
 export const packagesData = {
   basic: {
     id: 'basic',
-    name: 'Basic Package',
-    title: 'Basic Package Materials',
-    description: 'Essential materials for standard construction projects',
-    designs: [
-      {
-        id: 'arch-layout',
-        title: 'Architectural Layout | 2D',
-        description: 'A basic drawing showing how rooms and spaces are organized in a building.',
-        image: '/images/architectural-layout.jpg'
-      },
-      {
-        id: 'basic-elevation',
-        title: 'Basic Elevation',
-        description: 'A simple drawing illustrating the external appearance and features of a building from a specific viewpoint.',
-        image: '/images/basic-elevation.jpg'
-      },
-      {
-        id: 'structural-design',
-        title: 'Structural Design',
-        description: 'A straightforward depiction outlining the internal framework and support system of a building or structure.',
-        image: '/images/structural-design.jpg'
-      }
+    name: 'Basic',
+    tagline: 'Essential quality for smart budgets',
+    price: 'Starting from ₹1800/SQFT',
+    badge: 'Most Popular',
+    color: 'from-slate-700 to-slate-900',
+    feature_highlights: [
+      'Architectural Layout (2D)',
+      'Basic Elevation',
+      'Structural Design',
+      'Standard Materials',
+      'Essential Fixtures & Fittings',
     ],
-    categories: [
-      {
-        id: 'designs',
-        name: 'Designs & Drawings',
-        active: true
-      },
-      {
-        id: 'structure',
-        name: 'Structure'
-      },
-      {
-        id: 'kitchen',
-        name: 'Kitchen'
-      },
-      {
-        id: 'bathroom',
-        name: 'Bathroom'
-      },
-      {
-        id: 'doors-windows',
-        name: 'Doors & Windows'
-      },
-      {
-        id: 'painting',
-        name: 'Painting'
-      },
-      {
-        id: 'flooring',
-        name: 'Flooring'
-      },
-      {
-        id: 'electrical',
-        name: 'Electrical'
-      },
-      {
-        id: 'miscellaneous',
-        name: 'Miscellaneous'
-      }
-    ],
-    materials: {
-      structure: [
-        { name: 'Cement', spec: 'Birla Shakthi, Penna', price: '', image: '/images/cement.jpg' },
-        { name: 'Steel', spec: 'Kamdhenu Meenakshi', price: '', image: '/images/steel-bars.jpg' },
-        { name: 'Wall', spec: '6" and 4" Blocks -(32 & 30)', price: '', image: '/images/aac-blocks.jpg' },
-        { name: 'Sand', spec: 'M sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Plastering Sand', spec: 'P sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Aggregate', spec: '20mm/12.5mm Crushed stone', price: '', image: '/images/ready-mix-concrete.jpg' }
-      ],
-      kitchen: [
-        { name: 'Kitchen Slab', spec: '30 mm Granite', price: '₹160/sft', image: '/images/granite-countertop.jpg' },
-        { name: 'Kitchen basin', spec: 'SS Basin', price: '₹3,000/no', image: '/images/kitchen-sink.jpg' }
-      ],
-      bathroom: [
-        { name: 'Dado tiles', spec: 'Bathroom tile7\' ht, kitchen 2\' ht', price: '₹40/sft', image: '/images/bathroom.jpg' },
-        { name: 'Bathroom Accessories', spec: '', price: '₹20,000/ Bathroom', image: '/images/wash-basin.jpg' },
-        { name: 'Plumbing Pipes and fittings', spec: 'Astral', price: '', image: '/images/pvc-pipes.jpg' },
-        { name: 'Over head tank (1000 ltr)', spec: 'Ganga , Kaveri Double Layered 1000 ltrs', price: '₹7/ltr', image: '/images/waterproofing.jpg' }
-      ],
-      'doors-windows': [
-        { name: 'Main Door Frame / Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 4") Shutter- 32 mm with fittings', price: '₹25,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Puja Room Door Frame/ Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings', price: '₹18,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Bed Room Doors & Fittings', spec: 'Mahagani Wood frame (5"X 3") Skin Door Shutter with fittings', price: '₹7,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Toilet Doors & Fittings', spec: 'Mahagani Wood frame (5"X3") Skin Door Shutter with fittings', price: '₹6,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Windows', spec: 'UPVC 2.5 track with 5mm glass (White)', price: '₹380/sft', image: '/images/upvc-window.jpg' },
-        { name: 'Window Grill', spec: 'By using 10mm MS Rod', price: '', image: '/images/glass.jpg' }
-      ],
-      painting: [
-        { name: 'Internal Paint', spec: 'Birla / Asian 2 Coat Putty + 2 Coat Tractor Emulsion', price: '', image: '/images/wall-paint.jpg' },
-        { name: 'External Paint', spec: 'Ace Merior Emulsion - Asian', price: '', image: '/images/exterior-paint.jpg' },
-        { name: 'MS and Wood Paint', spec: 'MS & internal Shutter Enamel, Pooja and Main Door Polish', price: '', image: '/images/primer.jpg' }
-      ],
-      flooring: [
-        { name: 'Flooring tiles', spec: 'Flooring tile', price: '₹60/sft', image: '/images/granite-floor.jpg' },
-        { name: 'Staircase Granites', spec: 'Sadaralli', price: '₹80/sft', image: '/images/marble-floor.jpg' },
-        { name: 'Balcony tile/ Parking tile', spec: 'Tile', price: '₹40/sft', image: '/images/vinyl-floor.jpg' }
-      ],
-      electrical: [
-        { name: 'Electrical Wire', spec: 'Wires - Fireproof wires by Finolex', price: '', image: '/images/electrical-wiring.jpg' },
-        { name: 'Electrical Switches', spec: 'Switches & Sockets - Hi-Fi', price: '', image: '/images/switches.jpg' }
-      ],
-      miscellaneous: [
-        { name: 'Waterproofing', spec: 'By using Dr. Fixit', price: '', image: '/images/waterproofing.jpg' },
-        { name: 'Staircase Railing', spec: 'MS railing as per Architecture Design', price: '', image: '/images/hardware.jpg' },
-        { name: 'Under Ground Sump', spec: '6" Block Work Capacity 6,000 Ltr', price: '', image: '/images/epoxy-adhesive.jpg' },
-        { name: 'Floor to Floor finish level', spec: '10ft- Clear Height', price: '', image: '/images/nails-screws.jpg' },
-        { name: 'Plinth height from Road level', spec: 'Car park - 1.5ft Building Height -2ft', price: '', image: '/images/plaster-of-paris.jpg' }
-      ]
-    }
   },
   classic: {
     id: 'classic',
-    name: 'Classic Package',
-    title: 'Classic Package Materials',
-    description: 'Enhanced materials for quality construction with better finishes',
-    designs: [
-      {
-        id: 'arch-layout-3d',
-        title: 'Architectural Layout | 2D',
-        description: 'A basic drawing showing how rooms and spaces are organized in a building.',
-        image: '/images/architectural-layout.jpg'
-      },
-      {
-        id: 'basic-elevation-classic',
-        title: 'Basic Elevation',
-        description: 'A simple drawing illustrating the external appearance and features of a building from a specific viewpoint.',
-        image: '/images/basic-elevation.jpg'
-      },
-      {
-        id: 'structural-design-classic',
-        title: 'Structural Design',
-        description: 'A straightforward depiction outlining the internal framework and support system of a building or structure.',
-        image: '/images/structural-design.jpg'
-      },
-      {
-        id: '3d-elevation',
-        title: '3D Elevation',
-        description: 'A clear visual showcasing the three-dimensional appearance of a building from different angles.',
-        image: '/images/3d-elevation.jpg'
-      },
-      {
-        id: 'electrical-drawings',
-        title: 'Electrical Drawings',
-        description: 'A detailed diagram showcasing the electrical layout and wiring plan for a building.',
-        image: '/images/electrical-drawing.jpg'
-      },
-      {
-        id: 'plumbing-drawings',
-        title: 'Plumbing Drawings',
-        description: 'A detailed diagram illustrating the plumbing layout and pipe routing for water supply and drainage.',
-        image: '/images/plumbing-drawing.jpg'
-      }
+    name: 'Classic',
+    tagline: 'Balanced design with superior finishes',
+    price: 'Starting from ₹2,100/sq ft',
+    badge: 'Most Popular',
+    color: 'from-amber-700 to-amber-900',
+    feature_highlights: [
+      '3D Elevation & Interior Views',
+      'Electrical & Plumbing Drawings',
+      'Premium Material Selection',
+      'Custom Kitchen & Bath Fittings',
+      'Interior Design Consultation',
     ],
-    categories: [
-      {
-        id: 'designs',
-        name: 'Designs & Drawings',
-        active: true
-      },
-      {
-        id: 'structure',
-        name: 'Structure'
-      },
-      {
-        id: 'kitchen',
-        name: 'Kitchen'
-      },
-      {
-        id: 'bathroom',
-        name: 'Bathroom'
-      },
-      {
-        id: 'doors-windows',
-        name: 'Doors & Windows'
-      },
-      {
-        id: 'painting',
-        name: 'Painting'
-      },
-      {
-        id: 'flooring',
-        name: 'Flooring'
-      },
-      {
-        id: 'electrical',
-        name: 'Electrical'
-      },
-      {
-        id: 'miscellaneous',
-        name: 'Miscellaneous'
-      }
-    ],
-    materials: {
-      structure: [
-        { name: 'Cement', spec: 'Birla Shakthi, Birla A1, Ramco', price: '', image: '/images/cement.jpg' },
-        { name: 'Steel', spec: 'Kamdhenu Meenakshi', price: '', image: '/images/steel-bars.jpg' },
-        { name: 'Wall', spec: '6" and 4" Blocks - (36 & 30)', price: '', image: '/images/aac-blocks.jpg' },
-        { name: 'Sand', spec: 'M sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Plastering Sand', spec: 'P sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Aggregate', spec: '20mm/12.5mm Crushed stone', price: '', image: '/images/ready-mix-concrete.jpg' }
-      ],
-      kitchen: [
-        { name: 'Kitchen Slab', spec: '30mm granite', price: '₹200/sft', image: '/images/granite-countertop.jpg' },
-        { name: 'Kitchen basin', spec: 'SS Basin', price: '₹4,000/no', image: '/images/kitchen-sink.jpg' }
-      ],
-      bathroom: [
-        { name: 'Dado tiles', spec: 'Bathroom tile10\' ht, kitchen 2"ht', price: '₹50/sft kitchen ₹45/sft', image: '/images/bathroom.jpg' },
-        { name: 'Bathroom Accessories', spec: '', price: '₹25,000/ Bathroom', image: '/images/wash-basin.jpg' },
-        { name: 'Plumbing Pipes and fittings', spec: 'Astral/Ashirvad/Supreme', price: '', image: '/images/pvc-pipes.jpg' },
-        { name: 'Over head tank (1000 ltr)', spec: 'Ganga , Kaveri Triple Layered 1000 ltrs', price: '₹7/ltr', image: '/images/shower-panel.jpg' }
-      ],
-      'doors-windows': [
-        { name: 'Main Door Frame / Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 4") Shutter - 32 mm with fittings', price: '₹30,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Puja Room Door Frame/ Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings', price: '₹22,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Bed Room Doors & Fittings', spec: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings', price: '₹8,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Toilet Doors & Fittings', spec: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings', price: '₹7,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Windows', spec: 'UPVC 2.5 track with 5mm glass (White)', price: '₹400/sft', image: '/images/upvc-window.jpg' },
-        { name: 'Window Grill', spec: 'Round/Square 12mm Rod', price: '', image: '/images/hardware.jpg' }
-      ],
-      painting: [
-        { name: 'Internal Paint', spec: 'Birla / Asian 2 Coat Putty + 2 Coat Tractor Emulsion', price: '', image: '/images/wall-paint.jpg' },
-        { name: 'External Paint', spec: 'Apex Exterior Emulsion - Asian', price: '', image: '/images/exterior-paint.jpg' },
-        { name: 'MS and Wood Paint', spec: 'MS & internal Shutter Enamel, Pooja and Main Door Polish', price: '', image: '/images/texture-paint.jpg' }
-      ],
-      flooring: [
-        { name: 'Flooring tiles', spec: 'Flooring tile/Granite', price: '₹80/sft', image: '/images/vinyl-floor.jpg' },
-        { name: 'Staircase Granites', spec: 'Sadaralli / Steel grey', price: '₹90/sft', image: '/images/epoxy-floor.jpg' },
-        { name: 'Balcony tile/ Parking tile', spec: 'Tile', price: '₹50/sft', image: '/images/wood-floor.jpg' }
-      ],
-      electrical: [
-        { name: 'Electrical Wire', spec: 'Wires - Fireproof wires by Finolex', price: '', image: '/images/electrical-wiring.jpg' },
-        { name: 'Electrical Switches', spec: 'Switches & Sockets - Anchor Roma (White)', price: '', image: '/images/switches.jpg' }
-      ],
-      miscellaneous: [
-        { name: 'Waterproofing', spec: 'By using Dr. Fixit', price: '', image: '/images/waterproofing.jpg' },
-        { name: 'Staircase Railing', spec: 'MS railing as per Architecture Design', price: '', image: '/images/hardware.jpg' },
-        { name: 'Under Ground Sump', spec: '8" Block work Capacity 8000 Ltr', price: '', image: '/images/epoxy-adhesive.jpg' },
-        { name: 'Floor to Floor finish level', spec: '10ft- Clear Height', price: '', image: '/images/sealants.jpg' },
-        { name: 'Plinth height from Road level', spec: 'Car park - 1.5ft Building Height -2ft', price: '', image: '/images/plaster-of-paris.jpg' }
-      ]
-    }
   },
   premium: {
     id: 'premium',
-    name: 'Premium Package',
-    title: 'Premium Package Materials',
-    description: 'Luxury materials with premium finishes for high-end construction',
-    designs: [
-      {
-        id: 'arch-layout-premium',
-        title: 'Architectural Layout | 2D',
-        description: 'A basic drawing showing how rooms and spaces are organized in a building.',
-        image: '/images/architectural-layout.jpg'
-      },
-      {
-        id: 'basic-elevation-premium',
-        title: 'Basic Elevation',
-        description: 'A simple drawing illustrating the external appearance and features of a building from a specific viewpoint.',
-        image: '/images/basic-elevation.jpg'
-      },
-      {
-        id: 'structural-design-premium',
-        title: 'Structural Design',
-        description: 'A straightforward depiction outlining the internal framework and support system of a building or structure.',
-        image: '/images/structural-design.jpg'
-      },
-      {
-        id: '3d-elevation-premium',
-        title: '3D Elevation',
-        description: 'A clear visual showcasing the three-dimensional appearance of a building from different angles.',
-        image: '/images/3d-elevation.jpg'
-      },
-      {
-        id: 'electrical-drawings-premium',
-        title: 'Electrical Drawings',
-        description: 'A detailed diagram showcasing the electrical layout and wiring plan for a building.',
-        image: '/images/electrical-drawing.jpg'
-      },
-      {
-        id: 'plumbing-drawings-premium',
-        title: 'Plumbing Drawings',
-        description: 'A detailed diagram illustrating the plumbing layout and pipe routing for water supply and drainage.',
-        image: '/images/plumbing-drawing.jpg'
-      },
-      {
-        id: 'interior-design',
-        title: 'Interior Design',
-        description: 'Comprehensive interior design plans with detailed specifications and 3D visualizations.',
-        image: '/images/interior-design.jpg'
-      },
-      {
-        id: 'landscape-design',
-        title: 'Landscape Design',
-        description: 'Professional landscape and garden design with detailed planting and hardscape plans.',
-        image: '/images/landscape-design.jpg'
-      }
+    name: 'Premium',
+    tagline: 'Luxury living with no compromises',
+    price: 'Starting from ₹2,600/sq ft',
+    badge: 'Most Popular',
+    color: 'from-zinc-800 to-black',
+    feature_highlights: [
+      'Full 3D Walkthrough & Renders',
+      'Landscape & Home Automation',
+      'Premium Imported Materials',
+      'Jacuzzi, False Ceiling & More',
+      'Dedicated Project Manager',
     ],
-    categories: [
-      {
-        id: 'designs',
-        name: 'Designs & Drawings',
-        active: true
-      },
-      {
-        id: 'structure',
-        name: 'Structure'
-      },
-      {
-        id: 'kitchen',
-        name: 'Kitchen'
-      },
-      {
-        id: 'bathroom',
-        name: 'Bathroom'
-      },
-      {
-        id: 'doors-windows',
-        name: 'Doors & Windows'
-      },
-      {
-        id: 'painting',
-        name: 'Painting'
-      },
-      {
-        id: 'flooring',
-        name: 'Flooring'
-      },
-      {
-        id: 'electrical',
-        name: 'Electrical'
-      },
-      {
-        id: 'miscellaneous',
-        name: 'Miscellaneous'
-      }
-    ],
-    materials: {
-      structure: [
-        { name: 'Cement', spec: 'ZUARI, Ultratech, Ultratech Super', price: '', image: '/images/cement.jpg' },
-        { name: 'Steel', spec: 'SK TMT', price: '', image: '/images/steel-bars.jpg' },
-        { name: 'Wall', spec: '6" and 4" Blocks-(42 &34)', price: '', image: '/images/aac-blocks.jpg' },
-        { name: 'Sand', spec: 'M sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Plastering Sand', spec: 'P sand', price: '', image: '/images/sand.jpg' },
-        { name: 'Aggregate', spec: '20mm/12.5mm Crushed stone', price: '', image: '/images/structural-steel-beams.jpg' }
-      ],
-      kitchen: [
-        { name: 'Kitchen Slab', spec: '32mm granite', price: '₹220/sft', image: '/images/granite-countertop.jpg' },
-        { name: 'Kitchen basin', spec: 'SS Basin', price: '₹6,000/no', image: '/images/kitchen-sink.jpg' }
-      ],
-      bathroom: [
-        { name: 'Dado tiles', spec: 'Bathroom tile10\' ht, kitchen 2\' ht', price: '₹65/sft', image: '/images/bathroom.jpg' },
-        { name: 'Bathroom Accessories', spec: '', price: '₹35,000/ Bathroom', image: '/images/wash-basin.jpg' },
-        { name: 'Plumbing Pipes and fittings', spec: 'Astral /Ashirvad /Supreme', price: '', image: '/images/pvc-pipes.jpg' },
-        { name: 'Over head tank (1000 ltr)', spec: 'Ganga, Kaveri Triple Layered 1000 ltrs', price: '₹9/ltr', image: '/images/jacuzzi-bathtub.jpg' }
-      ],
-      'doors-windows': [
-        { name: 'Main Door Frame / Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 4") Shutter - 32 mm with fittings', price: '₹35,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Puja Room Door Frame/ Shutter/ Hardware Fittings', spec: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings', price: '₹25,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Bed Room Doors & Fittings', spec: 'Red Saal Wood frame(4"X 3")Skin Door Shutter with fittings', price: '₹10,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'All Toilet Doors & Fittings', spec: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings', price: '₹8,000/-', image: '/images/wooden-door.jpg' },
-        { name: 'Windows', spec: 'UPVC 2.5 track with 5mm glass (White)', price: '₹400/sft', image: '/images/upvc-window.jpg' },
-        { name: 'Window Grill', spec: 'Round/Square 12mm Rod', price: '', image: '/images/automatic-door.jpg' },
-        { name: 'Staircase Railing', spec: 'SS Railing without Glass', price: '', image: '/images/hardware.jpg' }
-      ],
-      painting: [
-        { name: 'Internal Paint', spec: 'Birla / Asian 2 Coat Putty + 2 Coat Premium Emulsion', price: '', image: '/images/wall-paint.jpg' },
-        { name: 'External Paint', spec: 'Apex Exterior Emulsion - Asian', price: '', image: '/images/exterior-paint.jpg' },
-        { name: 'MS and Wood Paint', spec: 'MS & internal Shutter Enamel, Pooja and Main Door Polish', price: '', image: '/images/metallic-paint.jpg' }
-      ],
-      flooring: [
-        { name: 'Flooring tiles', spec: 'Flooring tile/Granite', price: '₹130/sft', image: '/images/marble-floor.jpg' },
-        { name: 'Staircase Granites', spec: 'Sadaralli / other Granite', price: '₹100/sft', image: '/images/granite-countertop.jpg' },
-        { name: 'Balcony tile/ Parking tile', spec: 'Tile', price: '₹55/sft', image: '/images/vinyl-floor.jpg' }
-      ],
-      electrical: [
-        { name: 'Electrical Wire', spec: 'Wires - Fireproof wires by Finolex', price: '', image: '/images/electrical-wiring.jpg' },
-        { name: 'Electrical Switches', spec: 'Switches & Sockets - Anchor Roma Plus/ legrand (White)', price: '', image: '/images/switches.jpg' }
-      ],
-      miscellaneous: [
-        { name: 'Waterproofing', spec: 'By using Fosroc Brush Bond', price: '', image: '/images/waterproofing.jpg' },
-        { name: 'Staircase Railing', spec: 'SS Railing without Glass', price: '', image: '/images/hardware.jpg' },
-        { name: 'Under Ground Sump', spec: '8" Block work Capacity 10,000 Ltr', price: '', image: '/images/epoxy-adhesive.jpg' },
-        { name: 'Floor to Floor finish level', spec: '10ft- Clear Height', price: '', image: '/images/sealants.jpg' },
-        { name: 'Plinth height from Road level', spec: 'Car park - 1.5ft Building Height -2ft', price: '', image: '/images/false-ceiling.jpg' }
-      ]
-    }
-  }
+  },
 }
+
+// Full comparison table rows — exactly as client reference images
+export const comparisonTable = [
+  {
+    category: 'Structure',
+    rows: [
+      {
+        material: 'Cement',
+        basic: 'Birla Shakthi, Penna',
+        classic: 'Birla Shakthi, Birla A1, Ramco',
+        premium: 'ZUARI, Ultratech, Ultratech Super',
+      },
+      {
+        material: 'Steel',
+        basic: 'Kamdhenu Meenakshi',
+        classic: 'Kamdhenu Meenakshi',
+        premium: 'SK TMT',
+      },
+      {
+        material: 'Wall',
+        basic: '6" and 4" Blocks -(32 & 30)',
+        classic: '6" and 4" Blocks - (36 & 30)',
+        premium: '6" and 4" Blocks-(42 & 34)',
+      },
+      {
+        material: 'Sand',
+        basic: 'M sand',
+        classic: 'M sand',
+        premium: 'M sand',
+      },
+      {
+        material: 'Plastering Sand',
+        basic: 'P sand',
+        classic: 'P sand',
+        premium: 'P sand',
+      },
+      {
+        material: 'Aggregate 20mm/12.5mm',
+        basic: 'Crushed stone',
+        classic: 'Crushed stone',
+        premium: 'Crushed stone',
+      },
+    ],
+  },
+  {
+    category: 'Doors & Windows',
+    rows: [
+      {
+        material: 'Main Door Frame / Shutter / Hardware Fittings',
+        basic: 'Teak wood frame (5"X 4") Shutter- 32 mm with fittings- Rs-25,000/-',
+        classic: 'Teak wood frame (5"X 4") Shutter - 32 mm with fittings. Rs-30,000/-',
+        premium: 'Teak wood frame (5"X 4") Shutter - 32 mm with fittings- Rs-35,000/-',
+      },
+      {
+        material: 'Puja Room Door Frame / Shutter / Hardware Fittings',
+        basic: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings- Rs- 18,000/-',
+        classic: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings- Rs-22,000/-',
+        premium: 'Teak wood frame (5"X 3") Shutter - 32 mm with fittings- Rs-25,000/-',
+      },
+      {
+        material: 'All Bed Room Doors & Fittings',
+        basic: 'Mahagani Wood frame (5"X 3") Skin Door Shutter with fittings- Rs- 7,000/-',
+        classic: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings- Rs- 8,000/-',
+        premium: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings- Rs- 10,000/-',
+      },
+      {
+        material: 'All Toilet Doors & Fittings',
+        basic: 'Mahagani Wood frame (5"X3") Skin Door Shutter with fittings- Rs- 6,000/-',
+        classic: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings- Rs-7,000/-',
+        premium: 'Red Saal Wood frame (4"X 3") Skin Door Shutter with fittings- Rs-8,000/-',
+      },
+      {
+        material: 'Windows',
+        basic: 'UPVC 2.5 track with 5mm glass Rs 380/sft (White)',
+        classic: 'UPVC 2.5 track with 5mm glass Rs 400/sft (White)',
+        premium: 'UPVC 2.5 track with 5mm glass Rs 400/sft (White)',
+      },
+    ],
+  },
+  {
+    category: 'Flooring',
+    rows: [
+      {
+        material: 'Flooring tiles',
+        basic: 'Flooring tile 60/sft',
+        classic: 'Flooring tile/Granite Rs 80/sft',
+        premium: 'Flooring tile/Granite Rs 130/sft',
+      },
+      {
+        material: 'Dado tiles',
+        basic: "Bathroom tile 7' ht 40/sft, kitchen 2' ht 40/sft",
+        classic: "Bathroom tile 10' ht Rs 50/sft, kitchen 2'ht Rs 45/sft",
+        premium: "Bathroom tile 10' ht Rs 65/sft, kitchen 2' ht Rs 65/sft",
+      },
+      {
+        material: 'Staircase Granites',
+        basic: 'Sadaralli 80/sft',
+        classic: 'Sadaralli / Steel grey 90/sft',
+        premium: 'Sadaralli / other Granite 100/sft',
+      },
+      {
+        material: 'Staircase Railing',
+        basic: 'MS railing as per Architecture Design',
+        classic: 'MS railing as per Architecture Design',
+        premium: 'SS Railing without Glass',
+      },
+      {
+        material: 'Window Grill',
+        basic: 'By using 10mm MS Rod',
+        classic: 'Round/Square 12mm Rod',
+        premium: 'Round/Square 12mm Rod',
+      },
+      {
+        material: 'Balcony tile / Parking tile',
+        basic: 'Tile 40/sft',
+        classic: 'Tile 50/sft',
+        premium: 'Tile 55/sft',
+      },
+    ],
+  },
+  {
+    category: 'Paint & Kitchen',
+    rows: [
+      {
+        material: 'Internal Paint',
+        basic: 'Birla / Asian 2 Coat Putty + 2 Coat Tractor Emulsion',
+        classic: 'Birla / Asian 2 Coat Putty + 2 Coat Tractor Emulsion',
+        premium: 'Birla / Asian 2 Coat Putty + 2 Coat Premium Emulsion',
+      },
+      {
+        material: 'External Paint',
+        basic: 'Ace Merior Emulsion - Asian',
+        classic: 'Apex Exterior Emulsion - Asian',
+        premium: 'Apex Exterior Emulsion - Asian',
+      },
+      {
+        material: 'MS and Wood Paint',
+        basic: 'MS & internal Shutter Enamel, Pooja and Main Door Polish',
+        classic: 'MS & internal Shutter Enamel, Pooja and Main Door Polish',
+        premium: 'MS & internal Shutter Enamel, Pooja and Main Door Polish',
+      },
+      {
+        material: 'Kitchen Slab',
+        basic: '30 mm Granite 160/sft',
+        classic: '30mm granite 200/sft',
+        premium: '32mm granite 220/sft',
+      },
+      {
+        material: 'Kitchen basin',
+        basic: 'SS Basin 3,000/no',
+        classic: 'SS Basin 4,000/no',
+        premium: 'SS Basin 6,000/no',
+      },
+      {
+        material: 'Bathroom Accessories',
+        basic: '20,000/Bathroom',
+        classic: '25,000/Bathroom',
+        premium: '35,000/Bathroom',
+      },
+    ],
+  },
+  {
+    category: 'Plumbing & Electrical',
+    rows: [
+      {
+        material: 'Plumbing Pipes and fittings',
+        basic: 'Astral',
+        classic: 'Astral/Ashirvad/Supreme',
+        premium: 'Astral/Ashirvad/Supreme',
+      },
+      {
+        material: 'Over head tank (1000 ltr)',
+        basic: 'Ganga, Kaveri Double Layered 1000 ltrs Rs-7/ltr',
+        classic: 'Ganga, Kaveri Triple Layered 1000 ltrs Rs-7/ltr',
+        premium: 'Ganga, Kaveri Triple Layered 1000 ltrs Rs-9/ltr',
+      },
+      {
+        material: 'Electrical Wire',
+        basic: 'Wires - Fireproof wires by Finolex',
+        classic: 'Wires - Fireproof wires by Finolex',
+        premium: 'Wires - Fireproof wires by Finolex',
+      },
+      {
+        material: 'Electrical Switches',
+        basic: 'Switches & Sockets - Hi-Fi',
+        classic: 'Switches & Sockets - Anchor Roma (White)',
+        premium: 'Switches & Sockets - Anchor Roma Plus / Legrand (White)',
+      },
+      {
+        material: 'Waterproofing',
+        basic: 'By using Dr. Fixit',
+        classic: 'By using Dr. Fixit',
+        premium: 'By using Fosroc Brush Bond',
+      },
+      {
+        material: 'Under Ground Sump',
+        basic: '6" Block Work Capacity — 6,000 Ltr',
+        classic: '8" Block work Capacity — 8,000 Ltr',
+        premium: '8" Block work Capacity — 10,000 Ltr',
+      },
+    ],
+  },
+  {
+    category: 'General',
+    rows: [
+      {
+        material: 'Floor to Floor finish level',
+        basic: '10ft - Clear Height',
+        classic: '10ft - Clear Height',
+        premium: '10ft - Clear Height',
+      },
+      {
+        material: 'Plinth height from Road level',
+        basic: 'Car park - 1.5ft  Building Height - 2ft',
+        classic: 'Car park - 1.5ft  Building Height - 2ft',
+        premium: 'Car park - 1.5ft  Building Height - 2ft',
+      },
+    ],
+  },
+]
+
+export const disclaimer = [
+  'If customer wants to go for high end product, the difference amount has to be paid before work completion.',
+  'Delay in work due to payment issue, client will be responsible.',
+  'After building construction, customer has to pay final settlement amount within a month.',
+]

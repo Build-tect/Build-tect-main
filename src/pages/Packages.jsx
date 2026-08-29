@@ -1,121 +1,12 @@
-import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle, ArrowRight } from 'lucide-react'
-import { fetchPackages } from '../lib/packagesService'
-
-// Fallback packages data in case database is unavailable
-const fallbackPackages = [
-  {
-    id: 'basic',
-    name: 'Basic',
-    tagline: 'Essential quality for smart budgets',
-    price: 'Starting from ₹1,599/sq ft',
-    color: 'from-slate-700 to-slate-900',
-    accent: 'bg-slate-600',
-    border: 'border-slate-200 hover:border-slate-400',
-    feature_highlights: [
-      'Architectural Layout (2D)',
-      'Basic Elevation',
-      'Structural Design',
-      'Standard Materials',
-      'Essential Fixtures & Fittings',
-    ]
-  },
-  {
-    id: 'classic',
-    name: 'Classic',
-    tagline: 'Balanced design with superior finishes',
-    price: 'Starting from ₹1,999/sq ft',
-    color: 'from-amber-700 to-amber-900',
-    accent: 'bg-amber-700',
-    border: 'border-amber-200 hover:border-amber-400',
-    badge: 'Most Popular',
-    feature_highlights: [
-      '3D Elevation & Interior Views',
-      'Electrical & Plumbing Drawings',
-      'Premium Material Selection',
-      'Custom Kitchen & Bath Fittings',
-      'Interior Design Consultation',
-    ]
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    tagline: 'Luxury living with no compromises',
-    price: 'Starting from ₹2,499/sq ft',
-    color: 'from-zinc-800 to-black',
-    accent: 'bg-zinc-700',
-    border: 'border-zinc-200 hover:border-zinc-500',
-    feature_highlights: [
-      'Full 3D Walkthrough & Renders',
-      'Landscape & Home Automation',
-      'Premium Imported Materials',
-      'Jacuzzi, False Ceiling & More',
-      'Dedicated Project Manager',
-    ]
-  }
-]
-
-// Determine styling based on package name
-function getPackageStyle(name) {
-  const lowerName = name.toLowerCase()
-  if (lowerName.includes('basic')) {
-    return {
-      color: 'from-slate-700 to-slate-900',
-      accent: 'bg-slate-600',
-      border: 'border-slate-200 hover:border-slate-400'
-    }
-  } else if (lowerName.includes('classic')) {
-    return {
-      color: 'from-amber-700 to-amber-900',
-      accent: 'bg-amber-700',
-      border: 'border-amber-200 hover:border-amber-400'
-    }
-  } else if (lowerName.includes('premium')) {
-    return {
-      color: 'from-zinc-800 to-black',
-      accent: 'bg-zinc-700',
-      border: 'border-zinc-200 hover:border-zinc-500'
-    }
-  }
-  // Default style
-  return {
-    color: 'from-gray-700 to-gray-900',
-    accent: 'bg-gray-600',
-    border: 'border-gray-200 hover:border-gray-400'
-  }
-}
+import { comparisonTable, disclaimer } from '../data/packagesData'
 
 export default function Packages() {
-  const [packages, setPackages] = useState(fallbackPackages)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const loadPackages = async () => {
-      try {
-        const data = await fetchPackages()
-        if (data && data.length > 0) {
-          // Merge database data with styling
-          const enrichedData = data.map(pkg => ({
-            ...pkg,
-            ...getPackageStyle(pkg.name)
-          }))
-          setPackages(enrichedData)
-        }
-      } catch (error) {
-        console.error('Failed to load packages:', error)
-        // Keep fallback data on error
-      } finally {
-        setLoading(false)
-      }
-    }
-    loadPackages()
-  }, [])
-
   return (
     <div className="pt-20 min-h-screen bg-gray-50">
-      {/* Hero */}
+
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section
         className="section-padding text-white"
         style={{ background: 'linear-gradient(to bottom right, #111827, #4B5563)' }}
@@ -137,61 +28,107 @@ export default function Packages() {
         </div>
       </section>
 
-      {/* Package Cards */}
+      {/* ── Comparison Table ──────────────────────────────────────────────── */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {packages.map((pkg, index) => (
-              <motion.div
-                key={pkg.id}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className={`relative bg-white rounded-2xl shadow-lg border-2 ${pkg.border} transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col`}
-              >
-                {/* Popular badge */}
-                {pkg.badge && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="bg-amber-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md tracking-wide">
-                      {pkg.badge}
-                    </span>
-                  </div>
-                )}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-10 text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+              Package Specifications
+            </h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">
+              Compare materials and specifications across all three packages in full detail.
+            </p>
+          </motion.div>
 
-                {/* Card header */}
-                <div className={`bg-gradient-to-br ${pkg.color} rounded-t-2xl p-8 text-white text-center`}>
-                  <h2 className="text-3xl font-bold mb-2">{pkg.name}</h2>
-                  <p className="text-white/80 text-sm">{pkg.tagline}</p>
-                  <p className="mt-4 font-semibold text-white/90 text-base">{pkg.price}</p>
-                </div>
+          <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
+            <table className="w-full min-w-[700px] border-collapse bg-white">
 
-                {/* Highlights */}
-                <div className="p-6 flex-1 flex flex-col">
-                  <ul className="space-y-3 flex-1">
-                    {(pkg.feature_highlights || []).map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
-                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                        {item}
-                      </li>
+              {/* Sticky header */}
+              <thead>
+                <tr>
+                  <th className="text-left px-6 py-4 bg-gray-900 text-white font-bold text-sm uppercase tracking-wider w-[28%]">
+                    Material
+                  </th>
+                  <th className="px-6 py-4 bg-slate-700 text-white font-bold text-sm uppercase tracking-wider text-center w-[24%]">
+                    Basic Package
+                  </th>
+                  <th className="px-6 py-4 bg-amber-700 text-white font-bold text-sm uppercase tracking-wider text-center w-[24%]">
+                    Classic Package
+                  </th>
+                  <th className="px-6 py-4 bg-zinc-800 text-white font-bold text-sm uppercase tracking-wider text-center w-[24%]">
+                    Premium Package
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {comparisonTable.map((section, si) => (
+                  <>
+                    {/* Section header row */}
+                    <tr key={`cat-${si}`}>
+                      <td
+                        colSpan={4}
+                        className="px-6 py-3 text-xs font-bold uppercase tracking-widest text-white"
+                        style={{ background: '#C0392B' }}
+                      >
+                        {section.category}
+                      </td>
+                    </tr>
+
+                    {/* Data rows */}
+                    {section.rows.map((row, ri) => (
+                      <tr
+                        key={`row-${si}-${ri}`}
+                        className={ri % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+                      >
+                        <td className="px-6 py-4 text-sm font-semibold text-gray-800 border-b border-gray-100 align-top">
+                          {row.material}
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-700 border-b border-gray-100 text-center align-top">
+                          {row.basic}
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-700 border-b border-gray-100 text-center align-top">
+                          {row.classic}
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-700 border-b border-gray-100 text-center align-top">
+                          {row.premium}
+                        </td>
+                      </tr>
                     ))}
-                  </ul>
-
-                  <Link
-                    to={`/packages/${pkg.id}`}
-                    className="mt-8 flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold text-white transition-all duration-200 hover:opacity-90 hover:gap-3 group"
-                    style={{ background: `var(--color-accent, #B07D56)` }}
-                  >
-                    View {pkg.name} Package
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
+                  </>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          {/* Disclaimer */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mt-8 bg-gray-100 border border-gray-200 rounded-xl px-6 py-5"
+          >
+            <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Disclaimer</p>
+            <ul className="space-y-1.5">
+              {disclaimer.map((item, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400 flex-shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section className="py-16 bg-white border-t border-gray-100">
         <div className="container-custom text-center">
           <motion.div
@@ -208,6 +145,7 @@ export default function Packages() {
           </motion.div>
         </div>
       </section>
+
     </div>
   )
 }

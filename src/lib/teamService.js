@@ -36,7 +36,7 @@ export async function fetchTeamMembers() {
     .select('*')
     .order('display_order', { ascending: true })
   if (error) throw new Error(error.message)
-  return data
+  return data || []
 }
 
 /** Update a team member. If oldImageUrl differs from new image, deletes old file. */

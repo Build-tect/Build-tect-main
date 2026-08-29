@@ -2,113 +2,156 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Save, Plus, Trash2, ChevronDown, ChevronUp } from 'lucide-react'
 import AdminLayout from '../../components/admin/AdminLayout'
-import { fetchPackages, updatePackage } from '../../lib/packagesService'
+import {
+  fetchComparisonRows, upsertComparisonRow, deleteComparisonRow,
+} from '../../lib/packagesService'
+import { comparisonTable as localTable } from '../../data/packagesData'
 import toast from '../../lib/toast'
 
-const inputStyle = {
+// ─── shared styles ────────────────────────────────────────────────────────────
+const iS = {
   width: '100%', boxSizing: 'border-box',
   background: 'rgba(255,255,255,0.05)',
   border: '1px solid rgba(255,255,255,0.12)',
-  borderRadius: 8, padding: '10px 14px',
+  borderRadius: 8, padding: '9px 13px',
   color: '#fff', fontSize: 13,
   fontFamily: "'Poppins', sans-serif", outline: 'none',
 }
-
-const labelStyle = {
+const lS = {
   display: 'block', color: 'rgba(255,255,255,0.45)',
   fontSize: 11, letterSpacing: '0.12em',
-  textTransform: 'uppercase', marginBottom: 6,
+  textTransform: 'uppercase', marginBottom: 5,
 }
 
-const accentByName = {
-  Basic:   { color: '#6B7280', bg: 'rgba(107,114,128,0.12)', border: 'rgba(107,114,128,0.3)' },
-  Classic: { color: '#B7875A', bg: 'rgba(183,135,90,0.12)',  border: 'rgba(183,135,90,0.3)' },
-  Premium: { color: '#9CA3AF', bg: 'rgba(156,163,175,0.12)', border: 'rgba(156,163,175,0.3)' },
+// Build flat list from local data
+function buildLocalRows() {
+  let catOrder = 0
+  const rows = []
+  localTable.forEach(section => {
+    section.rows.forEach((row, ri) => {
+      rows.push({
+        id: `local-${catOrder}-${ri}`,
+        category: section.category,
+        category_order: catOrder,
+        sort_order: ri,
+        material: row.material,
+        basic: row.basic,
+        classic: row.classic,
+        premium: row.premium,
+        _isLocal: true,
+      })
+    })
+    catOrder++
+  })
+  return rows
 }
 
-const fallbackAccent = { color: '#B7875A', bg: 'rgba(183,135,90,0.12)', border: 'rgba(183,135,90,0.3)' }
+// Group flat rows into [{category, rows:[]}]
+function groupRows(flatRows) {
+  const map = new Map()
+  flatRows.forEach(r => {
+    if (!map.has(r.category)) map.set(r.category, { category: r.category, category_order: r.category_order, rows: [] })
+    map.get(r.category).rows.push(r)
+  })
+  return [...map.values()].sort((a, b) => a.category_order - b.category_order)
+}
 
+// ─── component ───────────────────────────────────────────────────────────────
 export default function AdminPackages() {
-  const [packages, setPackages] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
-  const [expandedId, setExpandedId] = useState(null)
+  const [compRows, setCompRows]     = useState(buildLocalRows())
+  const [loading, setLoading]       = useState(true)
+  const [saving, setSaving]         = useState(false)
+  const [expandedCat, setExpandedCat] = useState(null)
 
-  useEffect(() => {
-    loadPackages()
-  }, [])
+  useEffect(() => { loadAll() }, [])
 
-  const loadPackages = async () => {
+  const loadAll = async () => {
     setLoading(true)
     try {
-      const data = await fetchPackages()
-      setPackages(data)
-      if (data.length > 0) setExpandedId(data[0].id)
-    } catch (err) {
-      toast.error('Failed to load packages')
+      const dbRows = await fetchComparisonRows().catch(() => [])
+      if (dbRows.length > 0) {
+        setCompRows(dbRows)
+        setExpandedCat(dbRows[0]?.category)
+      } else {
+        const local = buildLocalRows()
+        setCompRows(local)
+        setExpandedCat(local[0]?.category)
+      }
+    } catch {
+      toast.error('Failed to load comparison table')
     } finally {
       setLoading(false)
     }
   }
 
-  const update = (id, key, val) => {
-    setPackages(prev => prev.map(p => p.id === id ? { ...p, [key]: val } : p))
+  // ── row helpers
+  const updateRow = (rowId, key, val) =>
+    setCompRows(prev => prev.map(r => r.id === rowId ? { ...r, [key]: val } : r))
+
+  const addRow = (category, category_order) => {
+    const catRows = compRows.filter(r => r.category === category)
+    setCompRows(prev => [...prev, {
+      id: `new-${Date.now()}`,
+      category,
+      category_order,
+      sort_order: catRows.length,
+      material: '', basic: '', classic: '', premium: '',
+      _isNew: true,
+    }])
   }
 
-  const updateHighlight = (pkgId, idx, val) => {
-    setPackages(prev => prev.map(p => {
-      if (p.id !== pkgId) return p
-      const h = [...(p.feature_highlights || [])]
-      h[idx] = val
-      return { ...p, feature_highlights: h }
-    }))
+  const removeRow = async (row) => {
+    if (!row._isLocal && !row._isNew) {
+      try {
+        await deleteComparisonRow(row.id)
+        toast.success('Row deleted')
+      } catch (e) {
+        toast.error(e.message)
+        return
+      }
+    }
+    setCompRows(prev => prev.filter(r => r.id !== row.id))
   }
 
-  const addHighlight = (pkgId) => {
-    setPackages(prev => prev.map(p =>
-      p.id === pkgId
-        ? { ...p, feature_highlights: [...(p.feature_highlights || []), ''] }
-        : p
-    ))
-  }
-
-  const removeHighlight = (pkgId, idx) => {
-    setPackages(prev => prev.map(p =>
-      p.id === pkgId
-        ? { ...p, feature_highlights: (p.feature_highlights || []).filter((_, i) => i !== idx) }
-        : p
-    ))
-  }
-
+  // ── save
   const handleSave = async () => {
     setSaving(true)
     try {
-      await Promise.all(packages.map(pkg =>
-        updatePackage(pkg.id, {
-          name: pkg.name,
-          badge: pkg.badge || '',
-          tagline: pkg.tagline,
-          price: pkg.price,
-          feature_highlights: pkg.feature_highlights || [],
-        })
-      ))
-      toast.success('All packages saved')
-    } catch (err) {
-      toast.error(err.message || 'Save failed')
+      await Promise.all(
+        compRows
+          .filter(r => !r._isLocal)
+          .map(r => upsertComparisonRow({
+            id:             r._isNew ? undefined : r.id,
+            category:       r.category,
+            category_order: r.category_order,
+            sort_order:     r.sort_order,
+            material:       r.material,
+            basic:          r.basic,
+            classic:        r.classic,
+            premium:        r.premium,
+          }))
+      )
+      toast.success('Comparison table saved')
+      loadAll()
+    } catch (e) {
+      toast.error(e.message || 'Save failed')
     } finally {
       setSaving(false)
     }
   }
 
+  const grouped = groupRows(compRows)
+
   return (
     <AdminLayout>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
+      {/* top bar */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <div>
           <h1 style={{ color: '#fff', fontFamily: "'Montserrat', sans-serif", fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>
-            Packages
+            Packages — Materials Table
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: 13, margin: 0 }}>
-            Edit pricing, taglines and feature highlights for each package
+            Edit, add or remove rows in the materials comparison table
           </p>
         </div>
         <button
@@ -119,7 +162,8 @@ export default function AdminPackages() {
             padding: '10px 20px',
             background: 'linear-gradient(135deg, #B7875A, #D9B08C)',
             border: 'none', borderRadius: 10, color: '#fff',
-            cursor: saving ? 'not-allowed' : 'pointer', fontSize: 13, fontWeight: 600,
+            cursor: saving ? 'not-allowed' : 'pointer',
+            fontSize: 13, fontWeight: 600,
             fontFamily: "'Poppins', sans-serif", opacity: saving ? 0.7 : 1,
           }}
         >
@@ -129,122 +173,78 @@ export default function AdminPackages() {
 
       {loading && (
         <div style={{ textAlign: 'center', padding: 40, color: 'rgba(255,255,255,0.35)', fontSize: 13 }}>
-          Loading packages…
+          Loading…
         </div>
       )}
 
       {!loading && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {packages.map(pkg => {
-            const ac = accentByName[pkg.name] || fallbackAccent
-            const isOpen = expandedId === pkg.id
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: 12, margin: '0 0 8px' }}>
+            Changes are saved to the database when you click Save Changes.
+          </p>
+
+          {grouped.map(section => {
+            const isOpen = expandedCat === section.category
             return (
               <motion.div
-                key={pkg.id}
-                style={{
-                  background: '#111109',
-                  border: `1px solid ${isOpen ? ac.border : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s',
-                }}
+                key={section.category}
+                style={{ background: '#111109', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, overflow: 'hidden' }}
               >
-                {/* Header row */}
+                {/* Section header */}
                 <button
-                  onClick={() => setExpandedId(isOpen ? null : pkg.id)}
-                  style={{
-                    width: '100%', display: 'flex', alignItems: 'center',
-                    gap: 16, padding: '18px 22px',
-                    background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
-                  }}
+                  onClick={() => setExpandedCat(isOpen ? null : section.category)}
+                  style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                 >
-                  <div style={{
-                    width: 40, height: 40, borderRadius: 10,
-                    background: ac.bg, border: `1px solid ${ac.border}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                  }}>
-                    <span style={{ color: ac.color, fontWeight: 800, fontSize: 14, fontFamily: "'Montserrat', sans-serif" }}>
-                      {(pkg.name || '?')[0]}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#C0392B', flexShrink: 0 }} />
+                    <span style={{ color: '#fff', fontWeight: 700, fontSize: 14, fontFamily: "'Montserrat', sans-serif", letterSpacing: '0.04em' }}>
+                      {section.category}
                     </span>
+                    <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: 12 }}>({section.rows.length} rows)</span>
                   </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ color: '#fff', fontWeight: 700, fontSize: 15, fontFamily: "'Montserrat', sans-serif" }}>
-                      {pkg.name} Package
-                      {pkg.badge && (
-                        <span style={{ marginLeft: 10, fontSize: 10, background: ac.bg, border: `1px solid ${ac.border}`, color: ac.color, padding: '2px 8px', borderRadius: 20, letterSpacing: '0.1em', verticalAlign: 'middle' }}>
-                          {pkg.badge}
-                        </span>
-                      )}
-                    </div>
-                    <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: 12, marginTop: 2 }}>{pkg.price}</div>
-                  </div>
-                  {isOpen ? <ChevronUp size={16} color="rgba(255,255,255,0.4)" /> : <ChevronDown size={16} color="rgba(255,255,255,0.4)" />}
+                  {isOpen
+                    ? <ChevronUp size={15} color="rgba(255,255,255,0.4)" />
+                    : <ChevronDown size={15} color="rgba(255,255,255,0.4)" />}
                 </button>
 
-                {/* Expanded form */}
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <div style={{ padding: '4px 22px 24px', borderTop: `1px solid ${ac.border}` }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 20 }}>
-                          <div>
-                            <label style={labelStyle}>Package Name</label>
-                            <input style={inputStyle} value={pkg.name || ''}
-                              onChange={e => update(pkg.id, 'name', e.target.value)} />
-                          </div>
-                          <div>
-                            <label style={labelStyle}>Badge (optional)</label>
-                            <input style={inputStyle} value={pkg.badge || ''}
-                              placeholder="Most Popular"
-                              onChange={e => update(pkg.id, 'badge', e.target.value)} />
-                          </div>
-                          <div>
-                            <label style={labelStyle}>Tagline</label>
-                            <input style={inputStyle} value={pkg.tagline || ''}
-                              onChange={e => update(pkg.id, 'tagline', e.target.value)} />
-                          </div>
-                          <div>
-                            <label style={labelStyle}>Price</label>
-                            <input style={inputStyle} value={pkg.price || ''}
-                              placeholder="Starting from ₹1,599/sq ft"
-                              onChange={e => update(pkg.id, 'price', e.target.value)} />
-                          </div>
+                      <div style={{ padding: '0 16px 16px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                        {/* Column headers */}
+                        <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr 36px', gap: 8, padding: '10px 0 6px' }}>
+                          {['Material', 'Basic', 'Classic', 'Premium', ''].map((h, i) => (
+                            <div key={i} style={{ color: 'rgba(255,255,255,0.35)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>{h}</div>
+                          ))}
                         </div>
 
-                        {/* Highlights */}
-                        <div style={{ marginTop: 20 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                            <label style={{ ...labelStyle, marginBottom: 0 }}>Feature Highlights</label>
+                        {/* Data rows */}
+                        {section.rows.map(row => (
+                          <div key={row.id} style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr 36px', gap: 8, marginBottom: 8 }}>
+                            <input style={{ ...iS, fontSize: 12 }} value={row.material || ''} onChange={e => updateRow(row.id, 'material', e.target.value)} placeholder="Material name" />
+                            <input style={{ ...iS, fontSize: 12 }} value={row.basic    || ''} onChange={e => updateRow(row.id, 'basic',    e.target.value)} placeholder="Basic spec" />
+                            <input style={{ ...iS, fontSize: 12 }} value={row.classic  || ''} onChange={e => updateRow(row.id, 'classic',  e.target.value)} placeholder="Classic spec" />
+                            <input style={{ ...iS, fontSize: 12 }} value={row.premium  || ''} onChange={e => updateRow(row.id, 'premium',  e.target.value)} placeholder="Premium spec" />
                             <button
-                              onClick={() => addHighlight(pkg.id)}
-                              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 12px', background: ac.bg, border: `1px solid ${ac.border}`, borderRadius: 7, color: ac.color, cursor: 'pointer', fontSize: 12, fontFamily: "'Poppins', sans-serif" }}
+                              onClick={() => removeRow(row)}
+                              style={{ padding: '8px', background: 'transparent', border: '1px solid rgba(220,38,38,0.2)', borderRadius: 8, color: 'rgba(220,38,38,0.6)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             >
-                              <Plus size={12} /> Add
+                              <Trash2 size={13} />
                             </button>
                           </div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                            {(pkg.feature_highlights || []).map((h, idx) => (
-                              <div key={idx} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                                <input
-                                  style={{ ...inputStyle, flex: 1 }}
-                                  value={h}
-                                  onChange={e => updateHighlight(pkg.id, idx, e.target.value)}
-                                  placeholder={`Feature ${idx + 1}`}
-                                />
-                                <button
-                                  onClick={() => removeHighlight(pkg.id, idx)}
-                                  style={{ padding: '9px 10px', background: 'transparent', border: '1px solid rgba(220,38,38,0.2)', borderRadius: 8, color: 'rgba(220,38,38,0.6)', cursor: 'pointer', flexShrink: 0 }}
-                                >
-                                  <Trash2 size={13} />
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                        ))}
+
+                        {/* Add row */}
+                        <button
+                          onClick={() => addRow(section.category, section.category_order)}
+                          style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, padding: '7px 14px', background: 'rgba(183,135,90,0.1)', border: '1px solid rgba(183,135,90,0.25)', borderRadius: 8, color: '#D9B08C', cursor: 'pointer', fontSize: 12, fontFamily: "'Poppins', sans-serif" }}
+                        >
+                          <Plus size={13} /> Add Row
+                        </button>
                       </div>
                     </motion.div>
                   )}
@@ -252,6 +252,20 @@ export default function AdminPackages() {
               </motion.div>
             )
           })}
+
+          {/* Add new category */}
+          <button
+            onClick={() => {
+              const catName = prompt('New category name:')
+              if (!catName) return
+              const maxOrder = Math.max(0, ...grouped.map(g => g.category_order)) + 1
+              addRow(catName, maxOrder)
+              setExpandedCat(catName)
+            }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '10px 18px', background: 'rgba(183,135,90,0.08)', border: '1px dashed rgba(183,135,90,0.3)', borderRadius: 12, color: '#D9B08C', cursor: 'pointer', fontSize: 13, fontWeight: 600, fontFamily: "'Poppins', sans-serif", alignSelf: 'flex-start' }}
+          >
+            <Plus size={14} /> Add Category
+          </button>
         </div>
       )}
     </AdminLayout>
