@@ -4,25 +4,43 @@ import { useInView } from 'react-intersection-observer'
 import { Award, Users, Clock, Target, Quote } from 'lucide-react'
 import { fetchTeamMembers } from '../lib/teamService'
 
-// Fallback team data — update via Admin → About when database is connected
+// Fallback team data — mirrors Supabase so the page shows correctly even before DB loads
 const fallbackTeam = [
   {
-    id: 'fallback-1',
-    name: 'Founder & Principal Architect',
-    role: 'Founder & Principal Architect',
-    image: '/images/interior-design.jpg',
-    bio: 'With years of expertise in residential and commercial design, our founder leads every project with a passion for precision, aesthetics, and client satisfaction.',
+    id: '03ab8aba-3c62-4177-aa5b-d1f89f75f231',
+    name: 'AMAN YADAV',
+    role: 'Founder',
+    image: 'https://akdulykivgphgfnvkfwj.supabase.co/storage/v1/object/public/team-images/1786517502938-b71kcswpchd.jpeg',
+    bio: '10+ years of experience in sustainable architecture and urban planning.',
     quote: 'Great architecture has the power to transform lives and communities.',
     display_order: 1,
   },
   {
-    id: 'fallback-2',
-    name: 'Lead Interior Designer',
-    role: 'Lead Interior Designer',
-    image: '/images/interior-design.jpg',
-    bio: 'Specialising in creating bespoke interiors that blend functionality with timeless style, our lead designer ensures every space tells a unique story.',
-    quote: 'Design is not just what it looks like — it is how it works and feels.',
-    display_order: 2,
+    id: '1b78c0a0-c7d0-4bda-9a44-c8c3ef40bd26',
+    name: 'BISHAL KUMAR YADAV',
+    role: 'Design Engineer',
+    image: 'https://akdulykivgphgfnvkfwj.supabase.co/storage/v1/object/public/team-images/1786518579890-wtj7hejv9s.jpeg',
+    bio: 'Innovative designer specializing in modern residential and commercial spaces.',
+    quote: 'Design is not just what it looks like, but how it works and feels.',
+    display_order: 3,
+  },
+  {
+    id: 'c7e4c79c-9bf2-40a5-a831-4b9bed7289d0',
+    name: 'Ramyashree PM',
+    role: 'Interior Design Specialist',
+    image: 'https://akdulykivgphgfnvkfwj.supabase.co/storage/v1/object/public/team-images/1786517933355-rpx9jqgf54e.jpeg',
+    bio: 'Creative interior design professional with hands-on expertise in space planning, materials, detailing, and execution.',
+    quote: 'Creating spaces that feel as good as they look.',
+    display_order: 4,
+  },
+  {
+    id: '5ec4cf1c-9d3a-4d9a-a40c-70f538634921',
+    name: 'NIRMAL YADAV',
+    role: 'Interior Expert',
+    image: 'https://akdulykivgphgfnvkfwj.supabase.co/storage/v1/object/public/team-images/1786519081392-uitvqdcas8.jpeg',
+    bio: 'Transforming design concepts into beautifully executed spaces with precision, craftsmanship, and attention to detail.',
+    quote: "Great interiors aren't just designed—they're executed with precision.",
+    display_order: 99,
   },
 ]
 
@@ -51,7 +69,7 @@ const values = [
 
 export default function About() {
   const [team, setTeam] = useState(fallbackTeam)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [teamRef, teamInView] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [valuesRef, valuesInView] = useInView({ triggerOnce: true, threshold: 0.1 })
@@ -64,10 +82,7 @@ export default function About() {
           setTeam(data)
         }
       } catch (error) {
-        console.error('Failed to load team members:', error)
         // Keep fallback data on error
-      } finally {
-        setLoading(false)
       }
     }
     loadTeam()

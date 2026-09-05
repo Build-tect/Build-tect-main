@@ -101,30 +101,14 @@ export default function FeaturedProjects() {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="flex-shrink-0 w-[420px] md:w-[480px]"
               >
-                <Link to={`/projects/${toSlug(project)}`} className="block group">
-                  <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
+                <Link to={`/projects/${toSlug(project)}`} className="block">
+                  <div className="overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
                     <img
                       src={(project.project_images || project.images || [])[0] || project.image || ''}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                       loading="lazy"
                     />
-
-                    {/* Dark overlay on hover */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300" />
-
-                    {/* Category badge */}
-                    <span className="absolute top-4 left-4 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                      {project.category}
-                    </span>
-
-                    {/* Title overlay – slides up on hover */}
-                    <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent p-5">
-                      <p className="text-white font-semibold text-lg leading-tight">
-                        {project.title}
-                      </p>
-                      <p className="text-white/80 text-sm mt-1">View Project →</p>
-                    </div>
                   </div>
                 </Link>
               </motion.div>

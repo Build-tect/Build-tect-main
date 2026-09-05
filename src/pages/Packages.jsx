@@ -49,7 +49,6 @@ export default function Packages() {
           <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
             <table className="w-full min-w-[700px] border-collapse bg-white">
 
-              {/* Sticky header */}
               <thead>
                 <tr>
                   <th className="text-left px-6 py-4 bg-gray-900 text-white font-bold text-sm uppercase tracking-wider w-[28%]">

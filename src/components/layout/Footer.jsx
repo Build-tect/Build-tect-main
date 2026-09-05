@@ -6,9 +6,7 @@ const navigation = {
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Projects', href: '/projects' },
-    { name: 'Basic Package', href: '/packages/basic' },
-    { name: 'Classic Package', href: '/packages/classic' },
-    { name: 'Premium Package', href: '/packages/premium' },
+    { name: 'Packages', href: '/packages' },
   ],
   services: [
     { name: 'Architectural Design', href: '/services/architectural-design' },

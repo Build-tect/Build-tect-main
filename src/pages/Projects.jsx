@@ -29,16 +29,15 @@ export default function Projects() {
 
   useEffect(() => {
     let cancelled = false
+    // Show fallback immediately so the page never hangs
+    setProjects(fallbackProjects)
+    setLoading(false)
+    // Then silently update with live data if available
     fetchProjects()
       .then(data => {
-        if (!cancelled) setProjects(data && data.length > 0 ? data : fallbackProjects)
+        if (!cancelled && data && data.length > 0) setProjects(data)
       })
-      .catch(() => {
-        if (!cancelled) setProjects(fallbackProjects)
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
+      .catch(() => {})
     return () => { cancelled = true }
   }, [])
 
@@ -108,11 +107,9 @@ export default function Projects() {
                   <motion.div
                     key={project.id}
                     layout
-                    initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -20, scale: 0.9 }}
-                    transition={{ duration: 0.5, delay: index * 0.1, type: 'spring', stiffness: 100 }}
-                    whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.2 } }}
                     className="bg-white rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden group cursor-pointer"
                   >
                     <Link to={`/projects/${toSlug(project)}`}>
@@ -125,16 +122,11 @@ export default function Projects() {
                           transition={{ duration: 0.4 }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        <motion.div
-                          className="absolute top-4 left-4"
-                          initial={{ x: -20, opacity: 0 }}
-                          animate={{ x: 0, opacity: 1 }}
-                          transition={{ delay: index * 0.1 + 0.2 }}
-                        >
+                        <div className="absolute top-4 left-4">
                           <span className="bg-brand-600 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
                             {project.category}
                           </span>
-                        </motion.div>
+                        </div>
                       </div>
                       <div className="p-6">
                         <h3 className="text-xl font-semibold text-brand-900 mb-2 group-hover:text-brand-600 transition-colors duration-300">

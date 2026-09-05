@@ -439,28 +439,13 @@ export default function Home() {
                   key={`${project.id}-${index}`}
                   className="flex-shrink-0 w-[360px] sm:w-[420px]"
                 >
-                  <div className="block group cursor-default">
-                    <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      {/* Dark overlay on hover */}
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
-
-                      {/* Category badge */}
-                      <span className="absolute top-4 left-4 bg-accent text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                        {project.category}
-                      </span>
-
-                      {/* Title overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-5">
-                        <p className="text-white font-semibold text-base leading-tight">{project.title}</p>
-                        <p className="text-white/80 text-sm mt-1">{project.category}</p>
-                      </div>
-                    </div>
+                  <div className="overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                    />
                   </div>
                 </div>
               ))}
