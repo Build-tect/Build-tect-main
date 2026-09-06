@@ -20,41 +20,50 @@ import {
 } from 'lucide-react'
 
 const portfolioProjects = [
-  {
-    id: 1,
-    title: 'Mr. Shridhar Residence',
-    category: 'Residential',
-    image: '/Mr.Shridhar/living room.jpg',
-    slug: 'mr-shridhar-residence'
-  },
-  {
-    id: 2,
-    title: 'Mr. Ram Murat Residence',
-    category: 'Residential',
-    image: '/Mr. Ram Murat/updated view 2.jpg',
-    slug: 'mr-ram-murat-residence'
-  },
-  {
-    id: 3,
-    title: 'Mr. Rohan Velani Residence',
-    category: 'Residential',
-    image: '/Mr. Rohan Velani/daughter room 2.jpg',
-    slug: 'mr-rohan-velani-residence'
-  },
-  {
-    id: 4,
-    title: 'Mr. Shiva Residence',
-    category: 'Residential',
-    image: '/Mr.Shiva/L1 01.jpg',
-    slug: 'mr-shiva-residence'
-  },
-  {
-    id: 5,
-    title: "William John's Pizza",
-    category: 'Commercial',
-    image: "/William john's pizza/elevation render 2.jpg",
-    slug: 'william-johns-pizza'
-  }
+  { id: 1,  image: '/photos/1ST BEDROOM VIEW.jpg.jpeg' },
+  { id: 2,  image: '/photos/1ST FLOOR  BEDROOM 3.jpg (1).jpeg' },
+  { id: 3,  image: '/photos/2nd living.jpg.jpeg' },
+  { id: 4,  image: '/photos/3rd floor bedroom render.jpg.jpeg' },
+  { id: 5,  image: '/photos/3rd floor bedroom view 2 render.jpg.jpeg' },
+  { id: 6,  image: '/photos/4th floor bedroom 2 rendered.jpg.jpeg' },
+  { id: 7,  image: '/photos/4th floor bedroom 2 view 2 rendered.jpg.jpeg' },
+  { id: 8,  image: '/photos/4th floor room 1 rendered.jpg.jpeg' },
+  { id: 9,  image: '/photos/bedroom 4  1st floor..jpg (1).jpeg' },
+  { id: 10, image: '/photos/crockery unit view 2.jpg.jpeg' },
+  { id: 11, image: '/photos/damodhar.png' },
+  { id: 12, image: '/photos/Dressing.png' },
+  { id: 13, image: '/photos/Elevation 02.jpg' },
+  { id: 14, image: '/photos/elevation render 2.jpg.jpeg' },
+  { id: 15, image: '/photos/elevation_2.jpg' },
+  { id: 16, image: '/photos/elevation-03.png' },
+  { id: 17, image: '/photos/elevation.png' },
+  { id: 18, image: '/photos/ground floor M.bedroom.jpg (1).jpeg' },
+  { id: 19, image: '/photos/guest bedroom wardrobe view.jpg.jpeg' },
+  { id: 20, image: '/photos/guest bedroom-2.jpg.jpeg' },
+  { id: 21, image: '/photos/guest bedroom.jpg.jpeg' },
+  { id: 22, image: '/photos/harish.png' },
+  { id: 23, image: '/photos/image (2).png' },
+  { id: 24, image: '/photos/image.png' },
+  { id: 25, image: '/photos/KITCHEN 2.jpg.jpeg' },
+  { id: 26, image: '/photos/kitchen view 1 (1).jpg (1).jpeg' },
+  { id: 27, image: '/photos/Kitchen_01.png' },
+  { id: 28, image: '/photos/kitchen-5.jpg.jpeg' },
+  { id: 29, image: '/photos/Kitchen.png' },
+  { id: 30, image: '/photos/L2 SIDE B.jpg.jpeg' },
+  { id: 31, image: '/photos/L2-10.jpg.jpeg' },
+  { id: 32, image: '/photos/living room.jpg.jpeg' },
+  { id: 33, image: '/photos/LIVING SPACE.jpg.jpeg' },
+  { id: 34, image: '/photos/master bedroom 1.jpg.jpeg' },
+  { id: 35, image: '/photos/master bedroom 2  1st floor..jpg (1).jpeg' },
+  { id: 36, image: '/photos/master bedroom 2-1.jpg.jpeg' },
+  { id: 37, image: '/photos/mrabhisek.png' },
+  { id: 38, image: '/photos/parents room.jpg.jpeg' },
+  { id: 39, image: '/photos/rohan.png' },
+  { id: 40, image: '/photos/shirdahr.png' },
+  { id: 41, image: '/photos/TV showcase.png' },
+  { id: 42, image: '/photos/TV UNIT with study.jpg.jpeg' },
+  { id: 43, image: '/photos/tv unit.jpg.jpeg' },
+  { id: 44, image: '/photos/vrindha vihar.jpeg' },
 ]
 
 export default function Home() {
@@ -442,7 +451,7 @@ export default function Home() {
                   <div className="overflow-hidden rounded-2xl shadow-lg aspect-[4/3]">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt="Portfolio project"
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                       loading="lazy"
                     />
