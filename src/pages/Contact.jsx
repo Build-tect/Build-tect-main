@@ -357,11 +357,18 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Map placeholder */}
+              {/* Google Maps embed */}
               <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
-                <div className="bg-gray-300 h-64 flex items-center justify-center">
-                  <p className="text-gray-600">Interactive Map Placeholder</p>
-                </div>
+                <iframe
+                  title="Buildtecture Location"
+                  src="https://www.google.com/maps?q=60%2F2+Sri+Sai+Samrudhi+Layout%2C+Kammasandra%2C+Gundur%2C+Bengaluru+560049&output=embed"
+                  width="100%"
+                  height="256"
+                  style={{ border: 0, display: 'block' }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </motion.div>
 
