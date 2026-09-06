@@ -19,7 +19,7 @@ const fallbackTeam = [
     id: '1b78c0a0-c7d0-4bda-9a44-c8c3ef40bd26',
     name: 'BISHAL KUMAR YADAV',
     role: 'Design Engineer',
-    image: 'https://akdulykivgphgfnvkfwj.supabase.co/storage/v1/object/public/team-images/1786518579890-wtj7hejv9s.jpeg',
+    image: '/WhatsApp Image 2026-09-06 at 7.43.21 PM.jpeg',
     bio: 'Innovative designer specializing in modern residential and commercial spaces.',
     quote: 'Design is not just what it looks like, but how it works and feels.',
     display_order: 3,
